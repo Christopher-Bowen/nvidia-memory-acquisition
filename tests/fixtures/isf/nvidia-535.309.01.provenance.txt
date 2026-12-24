@@ -1,0 +1,10 @@
+tag 535.309.01
+commit 9756a4df56f42c1df568d2cf9e8b84e42ae03ffd
+built 2026-10-23T03:49:21Z in 37s on open-US-Desktop-Aegis-RS, -j8
+gcc 13.3.0 (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0)
+make GNU Make 4.3
+dwarf2json dwarf2json 0.9.0 sha256 6c5a6c9c1a445468271a88b0209d3493608c599e5be38eb3cc99a9362b12358f
+flags: production + EXTRA_CFLAGS=-g (no DEBUG=1); src/nvidia only, no kernel headers
+sha256 nv-kernel.o 880606cdd3792440f6833f3daf3fe8efb7b6d2b330b8a57a3c245bbedac566f0
+sha256 nvidia-535.309.01.json be36c3fc2283fafab5671cf2e74f2581ed960eb095a08597b4cac826af9e0284
+sha256 nvidia-535.309.01.json.gz d84eb622cd3a89dc1d41e80c0fa1572e5235ccfb3db637748b451f370e96f8a6

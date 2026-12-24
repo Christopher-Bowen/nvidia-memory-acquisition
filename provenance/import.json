@@ -1,0 +1,431 @@
+{
+  "schema": "nvidia-acquisition-import/1",
+  "date": "2026-12-24",
+  "source_repository": "https://github.com/Christopher-Bowen/volatility-nvidia-preparation",
+  "source_commit": "88647499c7185d4bcfc59d3cfd71bdaaffa3e1f6",
+  "framework_commit": "850248db8b0c87c7f71ed96471a7d16dbf5d0a98",
+  "note": "Source commit exists in the local preparation object store; not claimed to be its remote main.",
+  "files": [
+    {
+      "source": "tools/acquire/rmread/.gitignore",
+      "path": "tools/acquire/rmread/.gitignore",
+      "source_sha256": "3496d63763fd2ec4c7af34e7617ced9c76fe15b6fc0d0a9e92eaaebd0f55ecc2",
+      "sha256": "3496d63763fd2ec4c7af34e7617ced9c76fe15b6fc0d0a9e92eaaebd0f55ecc2",
+      "adapted": false
+    },
+    {
+      "source": "tools/acquire/rmread/Kbuild",
+      "path": "tools/acquire/rmread/Kbuild",
+      "source_sha256": "97609c2146498a0c606dfee8cb0ad192de4d20ebef55d51f5d168aae8a3fea9e",
+      "sha256": "97609c2146498a0c606dfee8cb0ad192de4d20ebef55d51f5d168aae8a3fea9e",
+      "adapted": false
+    },
+    {
+      "source": "tools/acquire/rmread/Makefile",
+      "path": "tools/acquire/rmread/Makefile",
+      "source_sha256": "2bd180a8138a2346f2a0f7d72e128c76ac870f42705053f52a3df0e4b5937f0a",
+      "sha256": "2bd180a8138a2346f2a0f7d72e128c76ac870f42705053f52a3df0e4b5937f0a",
+      "adapted": false
+    },
+    {
+      "source": "tools/acquire/rmread/nvf-rmread.c",
+      "path": "tools/acquire/rmread/nvf-rmread.c",
+      "source_sha256": "6042938721fa783ed3fe01022a4ca34faf52f0504d30583340b40c9c8037d0c6",
+      "sha256": "6042938721fa783ed3fe01022a4ca34faf52f0504d30583340b40c9c8037d0c6",
+      "adapted": false
+    },
+    {
+      "source": "tools/acquire/rmread/nvf_rmread.c",
+      "path": "tools/acquire/rmread/nvf_rmread.c",
+      "source_sha256": "5cec9eb5d42e8a8299d538813f4b4e384c7c2796f8f4c3a117b9a2054266bfc4",
+      "sha256": "5cec9eb5d42e8a8299d538813f4b4e384c7c2796f8f4c3a117b9a2054266bfc4",
+      "adapted": false
+    },
+    {
+      "source": "tools/acquire/rmread/nvf_rmread_chase.h",
+      "path": "tools/acquire/rmread/nvf_rmread_chase.h",
+      "source_sha256": "e0022f6b4b7af59791b9087f01f37cf23e369f4ff4ca9d879cddc11a206c97b2",
+      "sha256": "e0022f6b4b7af59791b9087f01f37cf23e369f4ff4ca9d879cddc11a206c97b2",
+      "adapted": false
+    },
+    {
+      "source": "tools/acquire/rmread/nvf_rmread_gpu.h",
+      "path": "tools/acquire/rmread/nvf_rmread_gpu.h",
+      "source_sha256": "733a08b37ce90e9bd2df0477b1191c7e75fe95b0f62a173f6fbb2a5f3444c4b2",
+      "sha256": "733a08b37ce90e9bd2df0477b1191c7e75fe95b0f62a173f6fbb2a5f3444c4b2",
+      "adapted": false
+    },
+    {
+      "source": "tools/acquire/rmread/nvf_rmread_harness.c",
+      "path": "tools/acquire/rmread/nvf_rmread_harness.c",
+      "source_sha256": "efed38feb8034934657fcb56576b5b937453fadef5f1a1f290d00e662f2d68dd",
+      "sha256": "efed38feb8034934657fcb56576b5b937453fadef5f1a1f290d00e662f2d68dd",
+      "adapted": false
+    },
+    {
+      "source": "tools/acquire/rmread/nvf_rmread_kernel_ram.h",
+      "path": "tools/acquire/rmread/nvf_rmread_kernel_ram.h",
+      "source_sha256": "9359222bc31ea1cdb6ba4321acab6a271d814ed23f38348051a7130a67647e3b",
+      "sha256": "9359222bc31ea1cdb6ba4321acab6a271d814ed23f38348051a7130a67647e3b",
+      "adapted": false
+    },
+    {
+      "source": "tools/acquire/rmread/nvf_rmread_layoutfile.h",
+      "path": "tools/acquire/rmread/nvf_rmread_layoutfile.h",
+      "source_sha256": "8198c70b7bba6ee1fe29719ff509b539ef3184e064259cf1d339d02a7c6c3d00",
+      "sha256": "8198c70b7bba6ee1fe29719ff509b539ef3184e064259cf1d339d02a7c6c3d00",
+      "adapted": false
+    },
+    {
+      "source": "tools/acquire/rmread/nvf_rmread_ram.h",
+      "path": "tools/acquire/rmread/nvf_rmread_ram.h",
+      "source_sha256": "f78da357e38332ee6423765783bb9d353a765103face841b746b3a1b932f01d4",
+      "sha256": "f78da357e38332ee6423765783bb9d353a765103face841b746b3a1b932f01d4",
+      "adapted": false
+    },
+    {
+      "source": "tools/acquire/rmread/nvf_rmread_uapi.h",
+      "path": "tools/acquire/rmread/nvf_rmread_uapi.h",
+      "source_sha256": "b7bc3dcf376136670bc282e0befc007d0bd3694512c200fb59df122396dc471d",
+      "sha256": "b7bc3dcf376136670bc282e0befc007d0bd3694512c200fb59df122396dc471d",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/rm/rmread_layout.py",
+      "path": "nvf_acquisition/rmread_layout.py",
+      "source_sha256": "2b4aa656260770cba9d25a476f279e3ab2048b881fa2033b28d35ef1a1a6daff",
+      "sha256": "04f7edeecefec0a89a092c90dc57b88220061110f6e1cf27402821f18262df2c",
+      "adapted": true
+    },
+    {
+      "source": "nvforensics/truth/records.py",
+      "path": "nvf_acquisition/records.py",
+      "source_sha256": "b9e2a5be286971598851caaed75d5c1d25979ce5c305f9f8b77d6c2dd27db5e6",
+      "sha256": "b9e2a5be286971598851caaed75d5c1d25979ce5c305f9f8b77d6c2dd27db5e6",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/truth/canary.py",
+      "path": "nvf_acquisition/canary_manifest.py",
+      "source_sha256": "47086f34fa8fae2c682e142bf1c1f81a4736c6a435f899185d7f1ff38fdd76f1",
+      "sha256": "e30a35eca4986b9a393dc2afaf1d44b2cf1888450a5c2bea81893924b6770c60",
+      "adapted": true
+    },
+    {
+      "source": "tools/capture/session.py",
+      "path": "tools/capture/session.py",
+      "source_sha256": "5a79b11e1d8e3614de7993421bc47427f98398a468136e00a9b78e28483f7c13",
+      "sha256": "d7b8b37f6594bd341124474bca783cf229220320f162728c806a4deb15b13715",
+      "adapted": true
+    },
+    {
+      "source": "tools/capture/copy_check.py",
+      "path": "tools/capture/copy_check.py",
+      "source_sha256": "c7d3ad5cd218d9c8c82894f221e8eff2603501d61fdc150ad276d5ec8f98ecfe",
+      "sha256": "c7d3ad5cd218d9c8c82894f221e8eff2603501d61fdc150ad276d5ec8f98ecfe",
+      "adapted": false
+    },
+    {
+      "source": "tools/canary/canary.py",
+      "path": "tools/canary/canary.py",
+      "source_sha256": "375f34826f2f9d511cedcc9b6a11f7b5b61359651896cb0ed3282550de88193c",
+      "sha256": "73bc3612f8a160726da1f00eabaf2e61e91b795d523809fb97dcbcff592c7ceb",
+      "adapted": true
+    },
+    {
+      "source": "docs/AUDIT_2026-10-26_NVFBCE.md",
+      "path": "docs/AUDIT_2026-10-26_NVFBCE.md",
+      "source_sha256": "083357feb3a73b25c1c1216205c90e82167e6b30b3b9cc479e18102031645a92",
+      "sha256": "083357feb3a73b25c1c1216205c90e82167e6b30b3b9cc479e18102031645a92",
+      "adapted": false
+    },
+    {
+      "source": "docs/AUDIT_2026-11-09_RMREAD_595.md",
+      "path": "docs/AUDIT_2026-11-09_RMREAD_595.md",
+      "source_sha256": "884f70f103bed90b4cdfefbe7b799bf83457e777db7187a2c573bde044336a36",
+      "sha256": "884f70f103bed90b4cdfefbe7b799bf83457e777db7187a2c573bde044336a36",
+      "adapted": false
+    },
+    {
+      "source": "tests/test_capture_session.py",
+      "path": "tests/test_capture_session.py",
+      "source_sha256": "a3982d2318a8035e7d0a4ef438af5ba02e82acb996afc49f9d31b46105b56c46",
+      "sha256": "dddd0ee6fc08ee4b3f63209decc5a90944f0de89c2aba0f16100b5fd3f604634",
+      "adapted": true
+    },
+    {
+      "source": "tests/test_capture_multigpu.py",
+      "path": "tests/test_capture_multigpu.py",
+      "source_sha256": "260a1457287e9cef4dd8080ef05e273532c63d449e98840039a4a73108cc2b91",
+      "sha256": "4b33a27fcef1d0b54a858f0784c842dab4490777b80062647c2437b90ec1c05d",
+      "adapted": true
+    },
+    {
+      "source": "tests/test_rmread.py",
+      "path": "tests/test_rmread.py",
+      "source_sha256": "1deeb2257f49b2536a028e1a77da45835257836c0d79f224366612cb0e129d56",
+      "sha256": "b55c5ebeec5351e5963cd4888ec5f41d80b2a81f8f893e8d98c52e0233d95f03",
+      "adapted": true
+    },
+    {
+      "source": "tests/test_canary.py",
+      "path": "tests/test_canary.py",
+      "source_sha256": "f84563d72e142fcc58dc5a62270447f5234b1e0ddf5ba054d3a532774f879134",
+      "sha256": "b3790f2b6716cee23f8eff78484dea22909b1bd9ad9c689d7ddc07936e90b352",
+      "adapted": true
+    },
+    {
+      "source": "nvforensics/host/synth.py",
+      "path": "tests/support/host_synth.py",
+      "source_sha256": "0b06ae003a438c46e346a8ae908d159d8c8b30347f3bf02c422c4d3bff3bf65f",
+      "sha256": "1ee38372e47981fe8a571f5ab6f8b2fb8c311eb48f76a5fcbe4bd7e5de3619d4",
+      "adapted": true
+    },
+    {
+      "source": "nvforensics/rm/synth.py",
+      "path": "tests/support/rm_synth.py",
+      "source_sha256": "da4978fae1198e1d1103af1dc411a535f81cdc9272144ec4a1a00ffbe6ee1cb9",
+      "sha256": "416f5afbb6b981517f7973c82b23da3a53554a450c3f1b581ec03adec3e495f2",
+      "adapted": true
+    },
+    {
+      "source": "contract/isf/matrix/nvidia-550.163.01.json.gz",
+      "path": "tests/fixtures/isf/nvidia-550.163.01.json.gz",
+      "source_sha256": "975f236232293fc49093a6c35b885480f5af31f9f53e5c4b35554382eed0f95a",
+      "sha256": "975f236232293fc49093a6c35b885480f5af31f9f53e5c4b35554382eed0f95a",
+      "adapted": false
+    },
+    {
+      "source": "contract/isf/matrix/nvidia-550.163.01.provenance.txt",
+      "path": "tests/fixtures/isf/nvidia-550.163.01.provenance.txt",
+      "source_sha256": "bd67e624f942c5f65e4de0a96fa76f74c77d4de0f172e0aee680ad58367e823e",
+      "sha256": "bd67e624f942c5f65e4de0a96fa76f74c77d4de0f172e0aee680ad58367e823e",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/rm/tables/550.163.01.json",
+      "path": "tests/fixtures/rm_tables/550.163.01.json",
+      "source_sha256": "5eb6e733db8ffa486741f979583410ed280afab0a0debf80b5266969d12e0932",
+      "sha256": "5eb6e733db8ffa486741f979583410ed280afab0a0debf80b5266969d12e0932",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/gmmu/formats/550.163.01.json",
+      "path": "tests/fixtures/gmmu_formats/550.163.01.json",
+      "source_sha256": "195975192ed695e2761b8ff98793ee3cf5cfd4e64b40686e2607102d83274028",
+      "sha256": "195975192ed695e2761b8ff98793ee3cf5cfd4e64b40686e2607102d83274028",
+      "adapted": false
+    },
+    {
+      "source": "contract/isf/matrix/nvidia-570.133.07.json.gz",
+      "path": "tests/fixtures/isf/nvidia-570.133.07.json.gz",
+      "source_sha256": "d87ccc0c0ef3c273dae8529602bff871582e8c26679183a19c5d558a138d91ad",
+      "sha256": "d87ccc0c0ef3c273dae8529602bff871582e8c26679183a19c5d558a138d91ad",
+      "adapted": false
+    },
+    {
+      "source": "contract/isf/matrix/nvidia-570.133.07.provenance.txt",
+      "path": "tests/fixtures/isf/nvidia-570.133.07.provenance.txt",
+      "source_sha256": "a80ad91dff0d0bf6e2a269cca58aa194f2d82eb0537962952deeaa30d36f446e",
+      "sha256": "a80ad91dff0d0bf6e2a269cca58aa194f2d82eb0537962952deeaa30d36f446e",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/rm/tables/570.133.07.json",
+      "path": "tests/fixtures/rm_tables/570.133.07.json",
+      "source_sha256": "7731e6cd29f129038b0974bf75990fd2821c445ec1e77687af4342bdc245a6fa",
+      "sha256": "7731e6cd29f129038b0974bf75990fd2821c445ec1e77687af4342bdc245a6fa",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/gmmu/formats/570.133.07.json",
+      "path": "tests/fixtures/gmmu_formats/570.133.07.json",
+      "source_sha256": "4e49830d23f6d72e5531977f3fcb78ce54ce88d25b36ddc1040036525847217f",
+      "sha256": "4e49830d23f6d72e5531977f3fcb78ce54ce88d25b36ddc1040036525847217f",
+      "adapted": false
+    },
+    {
+      "source": "contract/isf/matrix/nvidia-575.64.05.json.gz",
+      "path": "tests/fixtures/isf/nvidia-575.64.05.json.gz",
+      "source_sha256": "5c7e5e56875d6a7455818ffa60abe8c71ea0fc8a3e8aef0a96e598c7a5651069",
+      "sha256": "5c7e5e56875d6a7455818ffa60abe8c71ea0fc8a3e8aef0a96e598c7a5651069",
+      "adapted": false
+    },
+    {
+      "source": "contract/isf/matrix/nvidia-575.64.05.provenance.txt",
+      "path": "tests/fixtures/isf/nvidia-575.64.05.provenance.txt",
+      "source_sha256": "906b20082283d465997be6087919fdc5d56a3a214a92a1f7756b6fa5be2e5d54",
+      "sha256": "906b20082283d465997be6087919fdc5d56a3a214a92a1f7756b6fa5be2e5d54",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/rm/tables/575.64.05.json",
+      "path": "tests/fixtures/rm_tables/575.64.05.json",
+      "source_sha256": "1c1fd0a38a0232be8c7c8577706964ca46623d4190487f5e19a7fd7a8a82e053",
+      "sha256": "1c1fd0a38a0232be8c7c8577706964ca46623d4190487f5e19a7fd7a8a82e053",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/gmmu/formats/575.64.05.json",
+      "path": "tests/fixtures/gmmu_formats/575.64.05.json",
+      "source_sha256": "a2429d6adb68df25aa0637aa98466d7b1063b66ca7dacc20ca6cdf61e2e2d7d2",
+      "sha256": "a2429d6adb68df25aa0637aa98466d7b1063b66ca7dacc20ca6cdf61e2e2d7d2",
+      "adapted": false
+    },
+    {
+      "source": "contract/isf/matrix/nvidia-580.178.04.json.gz",
+      "path": "tests/fixtures/isf/nvidia-580.178.04.json.gz",
+      "source_sha256": "ee6f1a52ebf6f0c1f475736cafab938ceee9ec7e8f30bdbf410b6d4cd36c3511",
+      "sha256": "ee6f1a52ebf6f0c1f475736cafab938ceee9ec7e8f30bdbf410b6d4cd36c3511",
+      "adapted": false
+    },
+    {
+      "source": "contract/isf/matrix/nvidia-580.178.04.provenance.txt",
+      "path": "tests/fixtures/isf/nvidia-580.178.04.provenance.txt",
+      "source_sha256": "07c2b805d96879f2471e9811d031ef5ef91e10e5696e11eeaba18294a10adca4",
+      "sha256": "07c2b805d96879f2471e9811d031ef5ef91e10e5696e11eeaba18294a10adca4",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/rm/tables/580.178.04.json",
+      "path": "tests/fixtures/rm_tables/580.178.04.json",
+      "source_sha256": "20d41845da344c0f20f21829f7939106a80e650dc667289010174244fedc1a25",
+      "sha256": "20d41845da344c0f20f21829f7939106a80e650dc667289010174244fedc1a25",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/gmmu/formats/580.178.04.json",
+      "path": "tests/fixtures/gmmu_formats/580.178.04.json",
+      "source_sha256": "3b396b1f69b6923b99222d809bbb3374ed6b524e9972cb224569e5b46214eaff",
+      "sha256": "3b396b1f69b6923b99222d809bbb3374ed6b524e9972cb224569e5b46214eaff",
+      "adapted": false
+    },
+    {
+      "source": "contract/isf/matrix/nvidia-595.71.05.json.gz",
+      "path": "tests/fixtures/isf/nvidia-595.71.05.json.gz",
+      "source_sha256": "dbbd40afc068f3517b98e08cdfb1585dee87452f6a8cebe5d952d7931cc06807",
+      "sha256": "dbbd40afc068f3517b98e08cdfb1585dee87452f6a8cebe5d952d7931cc06807",
+      "adapted": false
+    },
+    {
+      "source": "contract/isf/matrix/nvidia-595.71.05.provenance.txt",
+      "path": "tests/fixtures/isf/nvidia-595.71.05.provenance.txt",
+      "source_sha256": "72dbdfe15511b0d50844966edb30227f45b4a3f940cc341f8927c7f06cec001c",
+      "sha256": "72dbdfe15511b0d50844966edb30227f45b4a3f940cc341f8927c7f06cec001c",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/rm/tables/595.71.05.json",
+      "path": "tests/fixtures/rm_tables/595.71.05.json",
+      "source_sha256": "78fd42662c6435ccb908ef5addd80a64ed81ea7cfb282fd630b50902771dde64",
+      "sha256": "78fd42662c6435ccb908ef5addd80a64ed81ea7cfb282fd630b50902771dde64",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/gmmu/formats/595.71.05.json",
+      "path": "tests/fixtures/gmmu_formats/595.71.05.json",
+      "source_sha256": "5367a7a0d018da4f26167d837e77cfb3837934c18a9fa3a27043f57e8b95169f",
+      "sha256": "5367a7a0d018da4f26167d837e77cfb3837934c18a9fa3a27043f57e8b95169f",
+      "adapted": false
+    },
+    {
+      "source": "contract/isf/matrix/nvidia-515.105.01.json.gz",
+      "path": "tests/fixtures/isf/nvidia-515.105.01.json.gz",
+      "source_sha256": "51fded937b4f3f4ef61617b51e6ec77f4e7316bd35f97051ca653dd030c116c0",
+      "sha256": "51fded937b4f3f4ef61617b51e6ec77f4e7316bd35f97051ca653dd030c116c0",
+      "adapted": false
+    },
+    {
+      "source": "contract/isf/matrix/nvidia-515.105.01.provenance.txt",
+      "path": "tests/fixtures/isf/nvidia-515.105.01.provenance.txt",
+      "source_sha256": "0ddf8a3cb2fae7cbdb17daf9586e6f6ad6663fac0cbb3cdfe9dc6886fe88825f",
+      "sha256": "0ddf8a3cb2fae7cbdb17daf9586e6f6ad6663fac0cbb3cdfe9dc6886fe88825f",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/rm/tables/515.105.01.json",
+      "path": "tests/fixtures/rm_tables/515.105.01.json",
+      "source_sha256": "679e90f1bbf270f60a9af76760679336098f35dd63a36169a725a09ef5de031b",
+      "sha256": "679e90f1bbf270f60a9af76760679336098f35dd63a36169a725a09ef5de031b",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/gmmu/formats/515.105.01.json",
+      "path": "tests/fixtures/gmmu_formats/515.105.01.json",
+      "source_sha256": "dd07f6c627abff92e9a75f78d76b227f39b7aafd9241ddefae93580d4e92907a",
+      "sha256": "dd07f6c627abff92e9a75f78d76b227f39b7aafd9241ddefae93580d4e92907a",
+      "adapted": false
+    },
+    {
+      "source": "contract/isf/matrix/nvidia-535.309.01.json.gz",
+      "path": "tests/fixtures/isf/nvidia-535.309.01.json.gz",
+      "source_sha256": "d84eb622cd3a89dc1d41e80c0fa1572e5235ccfb3db637748b451f370e96f8a6",
+      "sha256": "d84eb622cd3a89dc1d41e80c0fa1572e5235ccfb3db637748b451f370e96f8a6",
+      "adapted": false
+    },
+    {
+      "source": "contract/isf/matrix/nvidia-535.309.01.provenance.txt",
+      "path": "tests/fixtures/isf/nvidia-535.309.01.provenance.txt",
+      "source_sha256": "dc70e7b585a8cf9315d3e3c5872d810e5b8137e453e69ece566eda556370a3fb",
+      "sha256": "dc70e7b585a8cf9315d3e3c5872d810e5b8137e453e69ece566eda556370a3fb",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/rm/tables/535.309.01.json",
+      "path": "tests/fixtures/rm_tables/535.309.01.json",
+      "source_sha256": "78e8974b332c9c62531232913a08ba9fd09dbcbcec283e9a63dc0c1a5e6b63cc",
+      "sha256": "78e8974b332c9c62531232913a08ba9fd09dbcbcec283e9a63dc0c1a5e6b63cc",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/gmmu/formats/535.309.01.json",
+      "path": "tests/fixtures/gmmu_formats/535.309.01.json",
+      "source_sha256": "2082aa7c9e2e418c41f12191da946038227394dac17584205f4a89dfcef27ac5",
+      "sha256": "2082aa7c9e2e418c41f12191da946038227394dac17584205f4a89dfcef27ac5",
+      "adapted": false
+    },
+    {
+      "source": "contract/isf/matrix/nvidia-615.78.08.json.gz",
+      "path": "tests/fixtures/isf/nvidia-615.78.08.json.gz",
+      "source_sha256": "ee0a28950072525efd2f8bd1b281c0c7f7125d0472a15e7d12126f533c83c91d",
+      "sha256": "ee0a28950072525efd2f8bd1b281c0c7f7125d0472a15e7d12126f533c83c91d",
+      "adapted": false
+    },
+    {
+      "source": "contract/isf/matrix/nvidia-615.78.08.provenance.txt",
+      "path": "tests/fixtures/isf/nvidia-615.78.08.provenance.txt",
+      "source_sha256": "4bd0ee09787d40d7b67c7fd7049698a11c823cccb1603399962ac9012c3a309a",
+      "sha256": "4bd0ee09787d40d7b67c7fd7049698a11c823cccb1603399962ac9012c3a309a",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/rm/tables/615.78.08.json",
+      "path": "tests/fixtures/rm_tables/615.78.08.json",
+      "source_sha256": "9e2ddbacf9d5b2ead0d554a28966a24ff4bb6fb18fe5d875214552b8e06d55a1",
+      "sha256": "9e2ddbacf9d5b2ead0d554a28966a24ff4bb6fb18fe5d875214552b8e06d55a1",
+      "adapted": false
+    },
+    {
+      "source": "nvforensics/gmmu/formats/615.78.08.json",
+      "path": "tests/fixtures/gmmu_formats/615.78.08.json",
+      "source_sha256": "7a8b86387445e29b5eae739a4c7c0764eca06c4dc2ff2514174b3ee466a12f4a",
+      "sha256": "7a8b86387445e29b5eae739a4c7c0764eca06c4dc2ff2514174b3ee466a12f4a",
+      "adapted": false
+    },
+    {
+      "source": "tools/rm_tables/gen_rm_tables.py",
+      "path": "nvf_acquisition/source_constants.py",
+      "source_sha256": "47e1c5ee0c0416b6897c1764e07c6092375bb6a1db26d85bf47840f28b88fc67",
+      "sha256": "e8f9d9964bbec876e1ab233aec7d2306515ef66616511074cd67b16fe1f6a055",
+      "adapted": true
+    }
+  ],
+  "adaptations": [
+    "Moved acquisition-only Python helpers to nvf_acquisition without shadowing the installed framework.",
+    "Capture resolves installed framework plugin assets and uses its from_manifest API.",
+    "Layout uses the acquisition table adapter and reports missing acquisition constants with the preparation command.",
+    "Extracted only canary manifest validation and acquisition constant parsing from larger research modules.",
+    "Retained synthetic test builders and eight explicit profile fixtures under tests; adjusted fixture paths and imports.",
+    "Added profile bridge, focused integration tests, packaging, standalone documentation, licenses and import verification."
+  ]
+}

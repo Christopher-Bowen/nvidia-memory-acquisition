@@ -1,0 +1,1588 @@
+{
+ "schema": "nvforensics-gmmu-fmt/1",
+ "tag": "535.309.01",
+ "commit": "9756a4df56f42c1df568d2cf9e8b84e42ae03ffd",
+ "generator": "tools/gmmu_fmt/gen_gmmu_fmt.py",
+ "inputs_sha256": {
+  "src/common/inc/swref/published/hopper/gh100/dev_mmu.h": "3f606540dd35447461cd146c904bf24c68b171e0db50d26d4fbd5169f1e30628",
+  "src/common/inc/swref/published/hopper/gh100/hwproject.h": "c8b0ea000a3527f9523471c6d700da3ba6e5741930ed1a0eb9e1c8da9f98b3c9",
+  "src/common/inc/swref/published/maxwell/gm107/dev_mmu.h": "4ebbac412cc763498fa0e79ceb9a87a9c22d20d80b95ac19b0533faa4dd42573",
+  "src/common/inc/swref/published/maxwell/gm107/dev_ram.h": "630ba80224c259e26f887ce59e1a979cbaa8aada89b6a7518c6d1c542e240dbd",
+  "src/common/inc/swref/published/pascal/gp100/dev_mmu.h": "c51856ed94e967236abd5c7fe0baecdcd3cd4ff096498d7df54d6fcb716e2808",
+  "src/common/inc/swref/published/pascal/gp100/dev_ram.h": "02f9182c0fdc926553600ad2191c8385b0ed6c9a036045aa27bd24ab870c0003",
+  "src/common/inc/swref/published/turing/tu102/dev_mmu.h": "1668eb3c9399b35fc2e2c6a5f6986ff65be6151d9f110f569b9ca6cc25104c06",
+  "src/common/inc/swref/published/turing/tu102/hwproject.h": "c07af1737c8d60feaae67ce273d52a41c69e5a53fdeeb1520b6d7d285f83b996",
+  "src/nvidia/generated/g_gpu_nvoc.c": "70abd291a0b09427b9f4728be9b2572f2cc4932f80eb8778a6f683dcc6bbdf3e",
+  "src/nvidia/generated/g_gpu_nvoc.h": "9a69e84a506eceafa194e527d3cea42e95a7d8a6a4507f1fa43ff73ecd26c17c",
+  "src/nvidia/generated/g_kern_gmmu_nvoc.c": "8edbea17963dd57ecd53695d211aea70921f993656a0a01878c8c25d3e3ae48e",
+  "src/nvidia/generated/g_kern_gmmu_nvoc.h": "883ef6150cdee64796fe1e87e85ffd404ba3dad343f374503d477cdfd6fc957e",
+  "src/nvidia/src/kernel/gpu/arch/hopper/kern_gpu_gh100.c": "37ed832d3e8391f98ca7c34503abbcfffca6a6dec338b3c075a5f67128174427",
+  "src/nvidia/src/kernel/gpu/arch/turing/kern_gpu_tu102.c": "88a9f178bc1370ff25facf3b149c4d7aeb428fd821c7f794e93fcdf45dec15be",
+  "src/nvidia/src/kernel/gpu/mmu/arch/ampere/kern_gmmu_fmt_ga10x.c": "6a7d8a171fae00993dc19a210ddd9ba439e9db4fc8d92f3d50d7cdf6eff219de",
+  "src/nvidia/src/kernel/gpu/mmu/arch/hopper/kern_gmmu_fmt_gh10x.c": "08ea54bea719232b652ccd7282bd0adeaef9160de3a2283d7b4445dd3f9542ee",
+  "src/nvidia/src/kernel/gpu/mmu/arch/maxwell/kern_gmmu_fmt_gm10x.c": "159f9013242451151f22c76cd890ebed781406da562d2e0ab65fa53f6b6c7226",
+  "src/nvidia/src/kernel/gpu/mmu/arch/maxwell/kern_gmmu_fmt_gm20x.c": "830ede5fa3f13e5070342e78497c649c503eec07ccae62858b343dff004bf0cd",
+  "src/nvidia/src/kernel/gpu/mmu/arch/pascal/kern_gmmu_fmt_gp10x.c": "bf5ca4b2b7ccaed15add468ab14c30a79cd0592c43849fa55bccead7ca8d24f3",
+  "src/nvidia/src/kernel/gpu/mmu/arch/turing/kern_gmmu_fmt_tu10x.c": "aa8e743796685fbc447e027cb139282c80be62dd9565ae45c3ffb31d491bf84d"
+ },
+ "impls": {
+  "kgmmuFmtInitLevels_GM10X": {
+   "family": "GM10X",
+   "header": "maxwell/gm107/dev_mmu.h",
+   "levels": {
+    "16": [
+     {
+      "index": 0,
+      "tag": "MMU_FMT_PT_SURF_ID_PD0",
+      "va_hi": 39,
+      "va_lo": 26,
+      "entry_size": 8,
+      "num_sub_levels": 2,
+      "sub_levels": [
+       1,
+       2
+      ],
+      "page_table": false
+     },
+     {
+      "index": 1,
+      "tag": "MMU_FMT_PT_SURF_ID_PT_BIG",
+      "va_hi": 25,
+      "va_lo": 16,
+      "entry_size": 8,
+      "num_sub_levels": 0,
+      "sub_levels": [],
+      "page_table": true
+     },
+     {
+      "index": 2,
+      "tag": "MMU_FMT_PT_SURF_ID_PT_4K",
+      "va_hi": 25,
+      "va_lo": 12,
+      "entry_size": 8,
+      "num_sub_levels": 0,
+      "sub_levels": [],
+      "page_table": true
+     }
+    ],
+    "17": [
+     {
+      "index": 0,
+      "tag": "MMU_FMT_PT_SURF_ID_PD0",
+      "va_hi": 39,
+      "va_lo": 27,
+      "entry_size": 8,
+      "num_sub_levels": 2,
+      "sub_levels": [
+       1,
+       2
+      ],
+      "page_table": false
+     },
+     {
+      "index": 1,
+      "tag": "MMU_FMT_PT_SURF_ID_PT_BIG",
+      "va_hi": 26,
+      "va_lo": 17,
+      "entry_size": 8,
+      "num_sub_levels": 0,
+      "sub_levels": [],
+      "page_table": true
+     },
+     {
+      "index": 2,
+      "tag": "MMU_FMT_PT_SURF_ID_PT_4K",
+      "va_hi": 26,
+      "va_lo": 12,
+      "entry_size": 8,
+      "num_sub_levels": 0,
+      "sub_levels": [],
+      "page_table": true
+     }
+    ]
+   }
+  },
+  "kgmmuFmtInitPdeMulti_GM10X": {
+   "family": "GM10X",
+   "header": "maxwell/gm107/dev_mmu.h",
+   "fields": [
+    {
+     "hi": 3,
+     "lo": 2,
+     "define": "NV_MMU_PDE_SIZE",
+     "kind": "DESC32",
+     "target": "pPdeMulti",
+     "field": "fldSizeRecipExp"
+    },
+    {
+     "hi": 1,
+     "lo": 0,
+     "define": "NV_MMU_PDE_APERTURE_BIG",
+     "kind": "APERTURE",
+     "target": "pPdeBig",
+     "field": "fldAperture"
+    },
+    {
+     "hi": 28,
+     "lo": 4,
+     "define": "NV_MMU_PDE_ADDRESS_BIG_VID",
+     "shift": 12,
+     "shift_define": "NV_MMU_PDE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPdeBig",
+     "field": "fldAddrVidmem"
+    },
+    {
+     "hi": 31,
+     "lo": 4,
+     "define": "NV_MMU_PDE_ADDRESS_BIG_SYS",
+     "shift": 12,
+     "shift_define": "NV_MMU_PDE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPdeBig",
+     "field": "fldAddrSysmem"
+    },
+    {
+     "hi": 35,
+     "lo": 35,
+     "define": "NV_MMU_PDE_VOL_BIG",
+     "kind": "BOOL",
+     "target": "pPdeBig",
+     "field": "fldVolatile"
+    },
+    {
+     "hi": 33,
+     "lo": 32,
+     "define": "NV_MMU_PDE_APERTURE_SMALL",
+     "kind": "APERTURE",
+     "target": "pPdeSmall",
+     "field": "fldAperture"
+    },
+    {
+     "hi": 60,
+     "lo": 36,
+     "define": "NV_MMU_PDE_ADDRESS_SMALL_VID",
+     "shift": 12,
+     "shift_define": "NV_MMU_PDE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPdeSmall",
+     "field": "fldAddrVidmem"
+    },
+    {
+     "hi": 63,
+     "lo": 36,
+     "define": "NV_MMU_PDE_ADDRESS_SMALL_SYS",
+     "shift": 12,
+     "shift_define": "NV_MMU_PDE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPdeSmall",
+     "field": "fldAddrSysmem"
+    },
+    {
+     "hi": 34,
+     "lo": 34,
+     "define": "NV_MMU_PDE_VOL_SMALL",
+     "kind": "BOOL",
+     "target": "pPdeSmall",
+     "field": "fldVolatile"
+    }
+   ]
+  },
+  "kgmmuFmtInitPte_GM10X": {
+   "family": "GM10X",
+   "header": "maxwell/gm107/dev_mmu.h",
+   "fields": [
+    {
+     "hi": 0,
+     "lo": 0,
+     "define": "NV_MMU_PTE_VALID",
+     "kind": "BOOL",
+     "target": "pPte",
+     "field": "fldValid"
+    },
+    {
+     "hi": 34,
+     "lo": 33,
+     "define": "NV_MMU_PTE_APERTURE",
+     "kind": "APERTURE",
+     "target": "pPte",
+     "field": "fldAperture"
+    },
+    {
+     "hi": 31,
+     "lo": 29,
+     "define": "NV_MMU_PTE_ADDRESS_VID_PEER",
+     "kind": "DESC32",
+     "target": "pPte",
+     "field": "fldPeerIndex"
+    },
+    {
+     "hi": 32,
+     "lo": 32,
+     "define": "NV_MMU_PTE_VOL",
+     "kind": "BOOL",
+     "target": "pPte",
+     "field": "fldVolatile"
+    },
+    {
+     "hi": 2,
+     "lo": 2,
+     "define": "NV_MMU_PTE_READ_ONLY",
+     "kind": "BOOL",
+     "target": "pPte",
+     "field": "fldReadOnly"
+    },
+    {
+     "hi": 1,
+     "lo": 1,
+     "define": "NV_MMU_PTE_PRIVILEGE",
+     "kind": "BOOL",
+     "target": "pPte",
+     "field": "fldPrivilege"
+    },
+    {
+     "hi": 3,
+     "lo": 3,
+     "define": "NV_MMU_PTE_ENCRYPTED",
+     "kind": "BOOL",
+     "target": "pPte",
+     "field": "fldEncrypted"
+    },
+    {
+     "hi": 35,
+     "lo": 35,
+     "define": "NV_MMU_PTE_LOCK",
+     "kind": "BOOL",
+     "target": "pPte",
+     "field": "fldLocked"
+    },
+    {
+     "hi": 43,
+     "lo": 36,
+     "define": "NV_MMU_PTE_KIND",
+     "kind": "DESC32",
+     "target": "pPte",
+     "field": "fldKind"
+    },
+    {
+     "hi": 62,
+     "lo": 62,
+     "define": "NV_MMU_PTE_READ_DISABLE",
+     "kind": "BOOL",
+     "target": "pPte",
+     "field": "fldReadDisable"
+    },
+    {
+     "hi": 63,
+     "lo": 63,
+     "define": "NV_MMU_PTE_WRITE_DISABLE",
+     "kind": "BOOL",
+     "target": "pPte",
+     "field": "fldWriteDisable"
+    },
+    {
+     "hi": 28,
+     "lo": 4,
+     "define": "NV_MMU_PTE_ADDRESS_VID",
+     "shift": 12,
+     "shift_define": "NV_MMU_PTE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPte",
+     "field": "fldAddrVidmem"
+    },
+    {
+     "hi": 28,
+     "lo": 4,
+     "define": "NV_MMU_PTE_ADDRESS_VID",
+     "shift": 12,
+     "shift_define": "NV_MMU_PTE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPte",
+     "field": "fldAddrPeer"
+    },
+    {
+     "hi": 28,
+     "lo": 4,
+     "define": "NV_MMU_PTE_ADDRESS_VID",
+     "shift": 12,
+     "shift_define": "NV_MMU_PTE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPte",
+     "field": "fldAddrSysmem"
+    },
+    {
+     "hi": 31,
+     "lo": 4,
+     "define": "NV_MMU_PTE_ADDRESS_SYS",
+     "shift": 12,
+     "shift_define": "NV_MMU_PTE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPte",
+     "field": "fldAddrSysmem"
+    }
+   ]
+  },
+  "kgmmuFmtInitPteComptagLine_GM10X": {
+   "family": "GM10X",
+   "header": "maxwell/gm107/dev_mmu.h",
+   "fields": [
+    {
+     "hi": 60,
+     "lo": 44,
+     "define": "NV_MMU_PTE_COMPTAGLINE",
+     "kind": "DESC32",
+     "target": "pPte",
+     "field": "fldCompTagLine"
+    }
+   ]
+  },
+  "kgmmuFmtInitPdeApertures_GM10X": {
+   "family": "GM10X",
+   "header": "maxwell/gm107/dev_mmu.h"
+  },
+  "kgmmuFmtInitPteApertures_GM10X": {
+   "family": "GM10X",
+   "header": "maxwell/gm107/dev_mmu.h"
+  },
+  "kgmmuFmtInitCaps_GM20X": {
+   "family": "GM20X",
+   "header": "maxwell/gm107/dev_mmu.h"
+  },
+  "kgmmuFmtInitPteComptagLine_GM20X": {
+   "family": "GM20X",
+   "header": "maxwell/gm107/dev_mmu.h",
+   "fields": [
+    {
+     "define": "NV_MMU_PTE_COMPTAG_USABLE",
+     "unresolved": true,
+     "kind": "DESC32",
+     "target": "pPte",
+     "field": "fldCompTagLine"
+    },
+    {
+     "define": "NV_MMU_PTE_COMPTAG_SUB_INDEX",
+     "unresolved": true,
+     "kind": "DESC32",
+     "target": "pPte",
+     "field": "fldCompTagSubIndex"
+    }
+   ]
+  },
+  "kgmmuFmtInitLevels_GP10X": {
+   "family": "GP10X",
+   "header": "pascal/gp100/dev_mmu.h",
+   "levels": {
+    "16": [
+     {
+      "index": 0,
+      "tag": "MMU_FMT_PT_SURF_ID_PD0",
+      "va_hi": 48,
+      "va_lo": 47,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       1
+      ],
+      "page_table": false
+     },
+     {
+      "index": 1,
+      "tag": "MMU_FMT_PT_SURF_ID_PD1",
+      "va_hi": 46,
+      "va_lo": 38,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       2
+      ],
+      "page_table": false
+     },
+     {
+      "index": 2,
+      "tag": "MMU_FMT_PT_SURF_ID_PD2",
+      "va_hi": 37,
+      "va_lo": 29,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       3
+      ],
+      "page_table": false
+     },
+     {
+      "index": 3,
+      "tag": "MMU_FMT_PT_SURF_ID_PD3",
+      "va_hi": 28,
+      "va_lo": 21,
+      "entry_size": 16,
+      "num_sub_levels": 2,
+      "sub_levels": [
+       4,
+       5
+      ],
+      "page_table": true
+     },
+     {
+      "index": 4,
+      "tag": "MMU_FMT_PT_SURF_ID_PT_BIG",
+      "va_hi": 20,
+      "va_lo": 16,
+      "entry_size": 8,
+      "num_sub_levels": 0,
+      "sub_levels": [],
+      "page_table": true
+     },
+     {
+      "index": 5,
+      "tag": "MMU_FMT_PT_SURF_ID_PT_4K",
+      "va_hi": 20,
+      "va_lo": 12,
+      "entry_size": 8,
+      "num_sub_levels": 0,
+      "sub_levels": [],
+      "page_table": true
+     }
+    ],
+    "17": [
+     {
+      "index": 0,
+      "tag": "MMU_FMT_PT_SURF_ID_PD0",
+      "va_hi": 48,
+      "va_lo": 47,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       1
+      ],
+      "page_table": false
+     },
+     {
+      "index": 1,
+      "tag": "MMU_FMT_PT_SURF_ID_PD1",
+      "va_hi": 46,
+      "va_lo": 38,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       2
+      ],
+      "page_table": false
+     },
+     {
+      "index": 2,
+      "tag": "MMU_FMT_PT_SURF_ID_PD2",
+      "va_hi": 37,
+      "va_lo": 29,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       3
+      ],
+      "page_table": false
+     },
+     {
+      "index": 3,
+      "tag": "MMU_FMT_PT_SURF_ID_PD3",
+      "va_hi": 28,
+      "va_lo": 21,
+      "entry_size": 16,
+      "num_sub_levels": 2,
+      "sub_levels": [
+       4,
+       5
+      ],
+      "page_table": true
+     },
+     {
+      "index": 4,
+      "tag": "MMU_FMT_PT_SURF_ID_PT_BIG",
+      "va_hi": 20,
+      "va_lo": 17,
+      "entry_size": 8,
+      "num_sub_levels": 0,
+      "sub_levels": [],
+      "page_table": true
+     },
+     {
+      "index": 5,
+      "tag": "MMU_FMT_PT_SURF_ID_PT_4K",
+      "va_hi": 20,
+      "va_lo": 12,
+      "entry_size": 8,
+      "num_sub_levels": 0,
+      "sub_levels": [],
+      "page_table": true
+     }
+    ]
+   }
+  },
+  "kgmmuFmtInitPdeMulti_GP10X": {
+   "family": "GP10X",
+   "header": "pascal/gp100/dev_mmu.h",
+   "fields": [
+    {
+     "hi": 2,
+     "lo": 1,
+     "define": "NV_MMU_VER2_DUAL_PDE_APERTURE_BIG",
+     "kind": "APERTURE",
+     "target": "pPdeBig",
+     "field": "fldAperture"
+    },
+    {
+     "hi": 32,
+     "lo": 4,
+     "define": "NV_MMU_VER2_DUAL_PDE_ADDRESS_BIG_VID",
+     "shift": 8,
+     "shift_define": "NV_MMU_VER2_DUAL_PDE_ADDRESS_BIG_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPdeBig",
+     "field": "fldAddrVidmem"
+    },
+    {
+     "hi": 53,
+     "lo": 4,
+     "define": "NV_MMU_VER2_DUAL_PDE_ADDRESS_BIG_SYS",
+     "shift": 8,
+     "shift_define": "NV_MMU_VER2_DUAL_PDE_ADDRESS_BIG_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPdeBig",
+     "field": "fldAddrSysmem"
+    },
+    {
+     "hi": 3,
+     "lo": 3,
+     "define": "NV_MMU_VER2_DUAL_PDE_VOL_BIG",
+     "kind": "BOOL",
+     "target": "pPdeBig",
+     "field": "fldVolatile"
+    },
+    {
+     "hi": 66,
+     "lo": 65,
+     "define": "NV_MMU_VER2_DUAL_PDE_APERTURE_SMALL",
+     "kind": "APERTURE",
+     "target": "pPdeSmall",
+     "field": "fldAperture"
+    },
+    {
+     "hi": 96,
+     "lo": 72,
+     "define": "NV_MMU_VER2_DUAL_PDE_ADDRESS_SMALL_VID",
+     "shift": 12,
+     "shift_define": "NV_MMU_VER2_DUAL_PDE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPdeSmall",
+     "field": "fldAddrVidmem"
+    },
+    {
+     "hi": 117,
+     "lo": 72,
+     "define": "NV_MMU_VER2_DUAL_PDE_ADDRESS_SMALL_SYS",
+     "shift": 12,
+     "shift_define": "NV_MMU_VER2_DUAL_PDE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPdeSmall",
+     "field": "fldAddrSysmem"
+    },
+    {
+     "hi": 67,
+     "lo": 67,
+     "define": "NV_MMU_VER2_DUAL_PDE_VOL_SMALL",
+     "kind": "BOOL",
+     "target": "pPdeSmall",
+     "field": "fldVolatile"
+    }
+   ]
+  },
+  "kgmmuFmtInitPde_GP10X": {
+   "family": "GP10X",
+   "header": "pascal/gp100/dev_mmu.h",
+   "fields": [
+    {
+     "hi": 2,
+     "lo": 1,
+     "define": "NV_MMU_VER2_PDE_APERTURE",
+     "kind": "APERTURE",
+     "target": "pPde",
+     "field": "fldAperture"
+    },
+    {
+     "hi": 32,
+     "lo": 8,
+     "define": "NV_MMU_VER2_PDE_ADDRESS_VID",
+     "shift": 12,
+     "shift_define": "NV_MMU_VER2_PDE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPde",
+     "field": "fldAddrVidmem"
+    },
+    {
+     "hi": 53,
+     "lo": 8,
+     "define": "NV_MMU_VER2_PDE_ADDRESS_SYS",
+     "shift": 12,
+     "shift_define": "NV_MMU_VER2_PDE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPde",
+     "field": "fldAddrSysmem"
+    },
+    {
+     "hi": 3,
+     "lo": 3,
+     "define": "NV_MMU_VER2_PDE_VOL",
+     "kind": "BOOL",
+     "target": "pPde",
+     "field": "fldVolatile"
+    }
+   ]
+  },
+  "kgmmuFmtInitPte_GP10X": {
+   "family": "GP10X",
+   "header": "pascal/gp100/dev_mmu.h",
+   "fields": [
+    {
+     "hi": 0,
+     "lo": 0,
+     "define": "NV_MMU_VER2_PTE_VALID",
+     "kind": "BOOL",
+     "target": "pPte",
+     "field": "fldValid"
+    },
+    {
+     "hi": 2,
+     "lo": 1,
+     "define": "NV_MMU_VER2_PTE_APERTURE",
+     "kind": "APERTURE",
+     "target": "pPte",
+     "field": "fldAperture"
+    },
+    {
+     "hi": 35,
+     "lo": 33,
+     "define": "NV_MMU_VER2_PTE_ADDRESS_VID_PEER",
+     "kind": "DESC32",
+     "target": "pPte",
+     "field": "fldPeerIndex"
+    },
+    {
+     "hi": 3,
+     "lo": 3,
+     "define": "NV_MMU_VER2_PTE_VOL",
+     "kind": "BOOL",
+     "target": "pPte",
+     "field": "fldVolatile"
+    },
+    {
+     "hi": 6,
+     "lo": 6,
+     "define": "NV_MMU_VER2_PTE_READ_ONLY",
+     "kind": "BOOL",
+     "target": "pPte",
+     "field": "fldReadOnly"
+    },
+    {
+     "hi": 5,
+     "lo": 5,
+     "define": "NV_MMU_VER2_PTE_PRIVILEGE",
+     "kind": "BOOL",
+     "target": "pPte",
+     "field": "fldPrivilege"
+    },
+    {
+     "hi": 4,
+     "lo": 4,
+     "define": "NV_MMU_VER2_PTE_ENCRYPTED",
+     "kind": "BOOL",
+     "target": "pPte",
+     "field": "fldEncrypted"
+    },
+    {
+     "hi": 7,
+     "lo": 7,
+     "define": "NV_MMU_VER2_PTE_ATOMIC_DISABLE",
+     "kind": "BOOL",
+     "target": "pPte",
+     "field": "fldAtomicDisable"
+    },
+    {
+     "hi": 63,
+     "lo": 56,
+     "define": "NV_MMU_VER2_PTE_KIND",
+     "kind": "DESC32",
+     "target": "pPte",
+     "field": "fldKind"
+    },
+    {
+     "hi": 32,
+     "lo": 8,
+     "define": "NV_MMU_VER2_PTE_ADDRESS_VID",
+     "shift": 12,
+     "shift_define": "NV_MMU_VER2_PTE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPte",
+     "field": "fldAddrVidmem"
+    },
+    {
+     "hi": 32,
+     "lo": 8,
+     "define": "NV_MMU_VER2_PTE_ADDRESS_VID",
+     "shift": 12,
+     "shift_define": "NV_MMU_VER2_PTE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPte",
+     "field": "fldAddrPeer"
+    },
+    {
+     "hi": 32,
+     "lo": 8,
+     "define": "NV_MMU_VER2_PTE_ADDRESS_VID",
+     "shift": 12,
+     "shift_define": "NV_MMU_VER2_PTE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPte",
+     "field": "fldAddrSysmem"
+    },
+    {
+     "hi": 53,
+     "lo": 8,
+     "define": "NV_MMU_VER2_PTE_ADDRESS_SYS",
+     "shift": 12,
+     "shift_define": "NV_MMU_VER2_PTE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPte",
+     "field": "fldAddrSysmem"
+    }
+   ]
+  },
+  "kgmmuFmtInitPteComptagLine_GP10X": {
+   "family": "GP10X",
+   "header": "pascal/gp100/dev_mmu.h",
+   "fields": [
+    {
+     "hi": 53,
+     "lo": 36,
+     "define": "NV_MMU_VER2_PTE_COMPTAGLINE",
+     "kind": "DESC32",
+     "target": "pPte",
+     "field": "fldCompTagLine"
+    }
+   ]
+  },
+  "kgmmuFmtInitPteComptagLine_TU10X": {
+   "family": "TU10X",
+   "header": "turing/tu102/dev_mmu.h",
+   "fields": [
+    {
+     "hi": 55,
+     "lo": 36,
+     "define": "NV_MMU_VER2_PTE_COMPTAGLINE",
+     "kind": "DESC32",
+     "target": "pPte",
+     "field": "fldCompTagLine"
+    }
+   ]
+  },
+  "kgmmuFmtInitPeerPteFld_TU10X": {
+   "family": "TU10X",
+   "header": "turing/tu102/dev_mmu.h",
+   "fields": [
+    {
+     "parts": [
+      {
+       "hi": 32,
+       "lo": 8,
+       "define": "NV_MMU_VER2_PTE_ADDRESS_VID"
+      },
+      {
+       "hi": 55,
+       "lo": 36,
+       "define": "NV_MMU_VER2_PTE_COMPTAGLINE"
+      }
+     ],
+     "define": "NV_MMU_VER2_PTE_ADDRESS_VID+NV_MMU_VER2_PTE_COMPTAGLINE",
+     "shift_define": "NV_MMU_VER2_PTE_ADDRESS_SHIFT",
+     "shift": 12,
+     "kind": "DISCONTIG",
+     "target": "pPte",
+     "field": "fldAddrPeer"
+    }
+   ]
+  },
+  "kgmmuFmtInitLevels_GA10X": {
+   "family": "GA10X",
+   "header": "pascal/gp100/dev_mmu.h",
+   "levels": {
+    "16": [
+     {
+      "index": 0,
+      "tag": "MMU_FMT_PT_SURF_ID_PD0",
+      "va_hi": 48,
+      "va_lo": 47,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       1
+      ],
+      "page_table": false
+     },
+     {
+      "index": 1,
+      "tag": "MMU_FMT_PT_SURF_ID_PD1",
+      "va_hi": 46,
+      "va_lo": 38,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       2
+      ],
+      "page_table": false
+     },
+     {
+      "index": 2,
+      "tag": "MMU_FMT_PT_SURF_ID_PD2",
+      "va_hi": 37,
+      "va_lo": 29,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       3
+      ],
+      "page_table": true
+     },
+     {
+      "index": 3,
+      "tag": "MMU_FMT_PT_SURF_ID_PD3",
+      "va_hi": 28,
+      "va_lo": 21,
+      "entry_size": 16,
+      "num_sub_levels": 2,
+      "sub_levels": [
+       4,
+       5
+      ],
+      "page_table": true
+     },
+     {
+      "index": 4,
+      "tag": "MMU_FMT_PT_SURF_ID_PT_BIG",
+      "va_hi": 20,
+      "va_lo": 16,
+      "entry_size": 8,
+      "num_sub_levels": 0,
+      "sub_levels": [],
+      "page_table": true
+     },
+     {
+      "index": 5,
+      "tag": "MMU_FMT_PT_SURF_ID_PT_4K",
+      "va_hi": 20,
+      "va_lo": 12,
+      "entry_size": 8,
+      "num_sub_levels": 0,
+      "sub_levels": [],
+      "page_table": true
+     }
+    ],
+    "17": [
+     {
+      "index": 0,
+      "tag": "MMU_FMT_PT_SURF_ID_PD0",
+      "va_hi": 48,
+      "va_lo": 47,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       1
+      ],
+      "page_table": false
+     },
+     {
+      "index": 1,
+      "tag": "MMU_FMT_PT_SURF_ID_PD1",
+      "va_hi": 46,
+      "va_lo": 38,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       2
+      ],
+      "page_table": false
+     },
+     {
+      "index": 2,
+      "tag": "MMU_FMT_PT_SURF_ID_PD2",
+      "va_hi": 37,
+      "va_lo": 29,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       3
+      ],
+      "page_table": true
+     },
+     {
+      "index": 3,
+      "tag": "MMU_FMT_PT_SURF_ID_PD3",
+      "va_hi": 28,
+      "va_lo": 21,
+      "entry_size": 16,
+      "num_sub_levels": 2,
+      "sub_levels": [
+       4,
+       5
+      ],
+      "page_table": true
+     },
+     {
+      "index": 4,
+      "tag": "MMU_FMT_PT_SURF_ID_PT_BIG",
+      "va_hi": 20,
+      "va_lo": 17,
+      "entry_size": 8,
+      "num_sub_levels": 0,
+      "sub_levels": [],
+      "page_table": true
+     },
+     {
+      "index": 5,
+      "tag": "MMU_FMT_PT_SURF_ID_PT_4K",
+      "va_hi": 20,
+      "va_lo": 12,
+      "entry_size": 8,
+      "num_sub_levels": 0,
+      "sub_levels": [],
+      "page_table": true
+     }
+    ]
+   }
+  },
+  "kgmmuFmtInitLevels_GH10X": {
+   "family": "GH10X",
+   "header": "hopper/gh100/dev_mmu.h",
+   "levels": {
+    "16": [
+     {
+      "index": 0,
+      "tag": "MMU_FMT_PT_SURF_ID_PD0",
+      "va_hi": 56,
+      "va_lo": 56,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       1
+      ],
+      "page_table": false
+     },
+     {
+      "index": 1,
+      "tag": "MMU_FMT_PT_SURF_ID_PD1",
+      "va_hi": 55,
+      "va_lo": 47,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       2
+      ],
+      "page_table": false
+     },
+     {
+      "index": 2,
+      "tag": "MMU_FMT_PT_SURF_ID_PD2",
+      "va_hi": 46,
+      "va_lo": 38,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       3
+      ],
+      "page_table": false
+     },
+     {
+      "index": 3,
+      "tag": "MMU_FMT_PT_SURF_ID_PD3",
+      "va_hi": 37,
+      "va_lo": 29,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       4
+      ],
+      "page_table": true
+     },
+     {
+      "index": 4,
+      "tag": "MMU_FMT_PT_SURF_ID_PD4",
+      "va_hi": 28,
+      "va_lo": 21,
+      "entry_size": 16,
+      "num_sub_levels": 2,
+      "sub_levels": [
+       5,
+       6
+      ],
+      "page_table": true
+     },
+     {
+      "index": 5,
+      "tag": "MMU_FMT_PT_SURF_ID_PT_4K",
+      "va_hi": 20,
+      "va_lo": 16,
+      "entry_size": 8,
+      "num_sub_levels": 0,
+      "sub_levels": [],
+      "page_table": true
+     },
+     {
+      "index": 6,
+      "tag": null,
+      "va_hi": 20,
+      "va_lo": 12,
+      "entry_size": 8,
+      "num_sub_levels": 0,
+      "sub_levels": [],
+      "page_table": true
+     }
+    ],
+    "17": [
+     {
+      "index": 0,
+      "tag": "MMU_FMT_PT_SURF_ID_PD0",
+      "va_hi": 56,
+      "va_lo": 56,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       1
+      ],
+      "page_table": false
+     },
+     {
+      "index": 1,
+      "tag": "MMU_FMT_PT_SURF_ID_PD1",
+      "va_hi": 55,
+      "va_lo": 47,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       2
+      ],
+      "page_table": false
+     },
+     {
+      "index": 2,
+      "tag": "MMU_FMT_PT_SURF_ID_PD2",
+      "va_hi": 46,
+      "va_lo": 38,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       3
+      ],
+      "page_table": false
+     },
+     {
+      "index": 3,
+      "tag": "MMU_FMT_PT_SURF_ID_PD3",
+      "va_hi": 37,
+      "va_lo": 29,
+      "entry_size": 8,
+      "num_sub_levels": 1,
+      "sub_levels": [
+       4
+      ],
+      "page_table": true
+     },
+     {
+      "index": 4,
+      "tag": "MMU_FMT_PT_SURF_ID_PD4",
+      "va_hi": 28,
+      "va_lo": 21,
+      "entry_size": 16,
+      "num_sub_levels": 2,
+      "sub_levels": [
+       5,
+       6
+      ],
+      "page_table": true
+     },
+     {
+      "index": 5,
+      "tag": "MMU_FMT_PT_SURF_ID_PT_4K",
+      "va_hi": 20,
+      "va_lo": 17,
+      "entry_size": 8,
+      "num_sub_levels": 0,
+      "sub_levels": [],
+      "page_table": true
+     },
+     {
+      "index": 6,
+      "tag": null,
+      "va_hi": 20,
+      "va_lo": 12,
+      "entry_size": 8,
+      "num_sub_levels": 0,
+      "sub_levels": [],
+      "page_table": true
+     }
+    ]
+   }
+  },
+  "kgmmuFmtInitPdeMulti_GH10X": {
+   "family": "GH10X",
+   "header": "hopper/gh100/dev_mmu.h",
+   "fields": [
+    {
+     "hi": 2,
+     "lo": 1,
+     "define": "NV_MMU_VER3_DUAL_PDE_APERTURE_BIG",
+     "kind": "APERTURE",
+     "target": "pPdeBig",
+     "field": "fldAperture"
+    },
+    {
+     "hi": 51,
+     "lo": 8,
+     "define": "NV_MMU_VER3_DUAL_PDE_ADDRESS_BIG",
+     "shift": 8,
+     "shift_define": "NV_MMU_VER3_DUAL_PDE_ADDRESS_BIG_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPdeBig",
+     "field": "fldAddr"
+    },
+    {
+     "hi": 5,
+     "lo": 3,
+     "define": "NV_MMU_VER3_DUAL_PDE_PCF_BIG",
+     "kind": "DESC32",
+     "target": "pPdeBig",
+     "field": "fldPdePcf"
+    },
+    {
+     "hi": 66,
+     "lo": 65,
+     "define": "NV_MMU_VER3_DUAL_PDE_APERTURE_SMALL",
+     "kind": "APERTURE",
+     "target": "pPdeSmall",
+     "field": "fldAperture"
+    },
+    {
+     "hi": 115,
+     "lo": 76,
+     "define": "NV_MMU_VER3_DUAL_PDE_ADDRESS_SMALL",
+     "shift": 12,
+     "shift_define": "NV_MMU_VER3_DUAL_PDE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPdeSmall",
+     "field": "fldAddr"
+    },
+    {
+     "hi": 69,
+     "lo": 67,
+     "define": "NV_MMU_VER3_DUAL_PDE_PCF_SMALL",
+     "kind": "DESC32",
+     "target": "pPdeSmall",
+     "field": "fldPdePcf"
+    }
+   ]
+  },
+  "kgmmuFmtInitPde_GH10X": {
+   "family": "GH10X",
+   "header": "hopper/gh100/dev_mmu.h",
+   "fields": [
+    {
+     "hi": 2,
+     "lo": 1,
+     "define": "NV_MMU_VER3_PDE_APERTURE",
+     "kind": "APERTURE",
+     "target": "pPde",
+     "field": "fldAperture"
+    },
+    {
+     "hi": 5,
+     "lo": 3,
+     "define": "NV_MMU_VER3_PDE_PCF",
+     "kind": "DESC32",
+     "target": "pPde",
+     "field": "fldPdePcf"
+    },
+    {
+     "hi": 51,
+     "lo": 12,
+     "define": "NV_MMU_VER3_PDE_ADDRESS",
+     "shift": 12,
+     "shift_define": "NV_MMU_VER3_PDE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPde",
+     "field": "fldAddr"
+    }
+   ]
+  },
+  "kgmmuFmtInitPte_GH10X": {
+   "family": "GH10X",
+   "header": "hopper/gh100/dev_mmu.h",
+   "fields": [
+    {
+     "hi": 0,
+     "lo": 0,
+     "define": "NV_MMU_VER3_PTE_VALID",
+     "kind": "BOOL",
+     "target": "pPte",
+     "field": "fldValid"
+    },
+    {
+     "hi": 2,
+     "lo": 1,
+     "define": "NV_MMU_VER3_PTE_APERTURE",
+     "kind": "APERTURE",
+     "target": "pPte",
+     "field": "fldAperture"
+    },
+    {
+     "hi": 63,
+     "lo": 61,
+     "define": "NV_MMU_VER3_PTE_PEER_ID",
+     "kind": "DESC32",
+     "target": "pPte",
+     "field": "fldPeerIndex"
+    },
+    {
+     "hi": 11,
+     "lo": 8,
+     "define": "NV_MMU_VER3_PTE_KIND",
+     "kind": "DESC32",
+     "target": "pPte",
+     "field": "fldKind"
+    },
+    {
+     "hi": 7,
+     "lo": 3,
+     "define": "NV_MMU_VER3_PTE_PCF",
+     "kind": "DESC32",
+     "target": "pPte",
+     "field": "fldPtePcf"
+    },
+    {
+     "hi": 39,
+     "lo": 12,
+     "define": "NV_MMU_VER3_PTE_ADDRESS_VID",
+     "shift": 12,
+     "shift_define": "NV_MMU_VER3_PTE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPte",
+     "field": "fldAddrVidmem"
+    },
+    {
+     "hi": 51,
+     "lo": 12,
+     "define": "NV_MMU_VER3_PTE_ADDRESS_PEER",
+     "shift": 12,
+     "shift_define": "NV_MMU_VER3_PTE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPte",
+     "field": "fldAddrPeer"
+    },
+    {
+     "hi": 51,
+     "lo": 12,
+     "define": "NV_MMU_VER3_PTE_ADDRESS_SYS",
+     "shift": 12,
+     "shift_define": "NV_MMU_VER3_PTE_ADDRESS_SHIFT",
+     "kind": "ADDRESS",
+     "target": "pPte",
+     "field": "fldAddrSysmem"
+    }
+   ]
+  }
+ },
+ "apertures": {
+  "VER1": {
+   "pde": {
+    "INVALID": 0,
+    "VIDEO_MEMORY": 1,
+    "SYSTEM_COHERENT_MEMORY": 2,
+    "SYSTEM_NON_COHERENT_MEMORY": 3
+   },
+   "pte": {
+    "VIDEO_MEMORY": 0,
+    "PEER_MEMORY": 1,
+    "SYSTEM_COHERENT_MEMORY": 2,
+    "SYSTEM_NON_COHERENT_MEMORY": 3
+   }
+  },
+  "VER2": {
+   "pde": {
+    "INVALID": 0,
+    "VIDEO_MEMORY": 1,
+    "SYSTEM_COHERENT_MEMORY": 2,
+    "SYSTEM_NON_COHERENT_MEMORY": 3
+   },
+   "pte": {
+    "VIDEO_MEMORY": 0,
+    "PEER_MEMORY": 1,
+    "SYSTEM_COHERENT_MEMORY": 2,
+    "SYSTEM_NON_COHERENT_MEMORY": 3
+   }
+  },
+  "VER3": {
+   "pde": {
+    "INVALID": 0,
+    "VIDEO_MEMORY": 1,
+    "SYSTEM_COHERENT_MEMORY": 2,
+    "SYSTEM_NON_COHERENT_MEMORY": 3
+   },
+   "pte": {
+    "VIDEO_MEMORY": 0,
+    "PEER_MEMORY": 1,
+    "SYSTEM_COHERENT_MEMORY": 2,
+    "SYSTEM_NON_COHERENT_MEMORY": 3
+   }
+  }
+ },
+ "entry_sizes": {
+  "NV_MMU_PDE__SIZE": 8,
+  "NV_MMU_PTE__SIZE": 8,
+  "NV_MMU_VER2_PDE__SIZE": 8,
+  "NV_MMU_VER2_DUAL_PDE__SIZE": 16,
+  "NV_MMU_VER2_PTE__SIZE": 8,
+  "NV_MMU_VER3_PDE__SIZE": 8,
+  "NV_MMU_VER3_DUAL_PDE__SIZE": 16,
+  "NV_MMU_VER3_PTE__SIZE": 8
+ },
+ "ramin": {
+  "VER1": {
+   "BASE_SHIFT": 12,
+   "ALLOC_SIZE": 4096
+  },
+  "VER2": {
+   "BASE_SHIFT": 12,
+   "ALLOC_SIZE": 4096,
+   "PAGE_DIR_BASE_TARGET": [
+    4097,
+    4096
+   ],
+   "PAGE_DIR_BASE_TARGET_VID_MEM": 0,
+   "PAGE_DIR_BASE_TARGET_SYS_MEM_COHERENT": 2,
+   "PAGE_DIR_BASE_TARGET_SYS_MEM_NONCOHERENT": 3,
+   "PAGE_DIR_BASE_VOL": [
+    4098,
+    4098
+   ],
+   "PAGE_DIR_BASE_VOL_TRUE": 1,
+   "PAGE_DIR_BASE_VOL_FALSE": 0,
+   "PAGE_DIR_BASE_FAULT_REPLAY_TEX": [
+    4100,
+    4100
+   ],
+   "PAGE_DIR_BASE_FAULT_REPLAY_TEX_DISABLED": 0,
+   "PAGE_DIR_BASE_FAULT_REPLAY_TEX_ENABLED": 1,
+   "PAGE_DIR_BASE_FAULT_REPLAY_GCC": [
+    4101,
+    4101
+   ],
+   "PAGE_DIR_BASE_FAULT_REPLAY_GCC_DISABLED": 0,
+   "PAGE_DIR_BASE_FAULT_REPLAY_GCC_ENABLED": 1,
+   "USE_NEW_PT_FORMAT": [
+    4106,
+    4106
+   ],
+   "USE_NEW_PT_FORMAT_FALSE": 0,
+   "USE_NEW_PT_FORMAT_TRUE": 1,
+   "BIG_PAGE_SIZE": [
+    4107,
+    4107
+   ],
+   "BIG_PAGE_SIZE_128KB": 0,
+   "BIG_PAGE_SIZE_64KB": 1,
+   "PAGE_DIR_BASE_LO": [
+    4127,
+    4108
+   ],
+   "PAGE_DIR_BASE_HI": [
+    4159,
+    4128
+   ],
+   "ADR_LIMIT_LO": [
+    4191,
+    4172
+   ],
+   "ADR_LIMIT_HI": [
+    4223,
+    4192
+   ]
+  }
+ },
+ "hal": {
+  "kgmmuFmtInitLevels": [
+   {
+    "chips": [
+     "GH100"
+    ],
+    "impl": "kgmmuFmtInitLevels_GH10X"
+   },
+   {
+    "chips": [
+     "TU102",
+     "TU104",
+     "TU106",
+     "TU116",
+     "TU117"
+    ],
+    "impl": "kgmmuFmtInitLevels_GP10X"
+   },
+   {
+    "chips": [
+     "*"
+    ],
+    "impl": "kgmmuFmtInitLevels_GA10X"
+   }
+  ],
+  "kgmmuFmtInitPte": [
+   {
+    "chips": [
+     "GH100"
+    ],
+    "impl": "kgmmuFmtInitPte_GH10X"
+   },
+   {
+    "chips": [
+     "*"
+    ],
+    "impl": "kgmmuFmtInitPte_GP10X"
+   }
+  ],
+  "kgmmuFmtInitPde": [
+   {
+    "chips": [
+     "GH100"
+    ],
+    "impl": "kgmmuFmtInitPde_GH10X"
+   },
+   {
+    "chips": [
+     "*"
+    ],
+    "impl": "kgmmuFmtInitPde_GP10X"
+   }
+  ],
+  "kgmmuFmtInitPdeMulti": [
+   {
+    "chips": [
+     "GH100"
+    ],
+    "impl": "kgmmuFmtInitPdeMulti_GH10X"
+   },
+   {
+    "chips": [
+     "*"
+    ],
+    "impl": "kgmmuFmtInitPdeMulti_GP10X"
+   }
+  ],
+  "kgmmuFmtInitPteComptagLine": [
+   {
+    "chips": [
+     "GH100"
+    ],
+    "impl": "kgmmuFmtInitPteComptagLine_b3696a"
+   },
+   {
+    "chips": [
+     "*"
+    ],
+    "impl": "kgmmuFmtInitPteComptagLine_TU10X"
+   }
+  ],
+  "kgmmuFmtInitPeerPteFld": [
+   {
+    "chips": [
+     "GH100"
+    ],
+    "impl": "kgmmuFmtInitPeerPteFld_b3696a"
+   },
+   {
+    "chips": [
+     "*"
+    ],
+    "impl": "kgmmuFmtInitPeerPteFld_TU10X"
+   }
+  ],
+  "kgmmuFmtInitPteApertures": [
+   {
+    "chips": [
+     "*"
+    ],
+    "impl": "kgmmuFmtInitPteApertures_GM10X"
+   }
+  ],
+  "kgmmuFmtInitPdeApertures": [
+   {
+    "chips": [
+     "*"
+    ],
+    "impl": "kgmmuFmtInitPdeApertures_GM10X"
+   }
+  ],
+  "kgmmuFmtInitCaps": [
+   {
+    "chips": [
+     "*"
+    ],
+    "impl": "kgmmuFmtInitCaps_GM20X"
+   }
+  ]
+ },
+ "chips_known": [
+  "AD102",
+  "AD103",
+  "AD104",
+  "AD106",
+  "AD107",
+  "GA100",
+  "GA102",
+  "GA103",
+  "GA104",
+  "GA106",
+  "GA107",
+  "GH100",
+  "TU102",
+  "TU104",
+  "TU106",
+  "TU116",
+  "TU117"
+ ],
+ "families_absent": {
+  "GB10X": "no src/nvidia/src/kernel/gpu/mmu/arch/blackwell/kern_gmmu_fmt_gb10x.c at this tag"
+ },
+ "sys_phys_addr_width": {
+  "slot": "gpuGetPhysAddrWidth",
+  "dispatch": [
+   {
+    "chips": [
+     "GH100"
+    ],
+    "impl": "gpuGetPhysAddrWidth_GH100"
+   },
+   {
+    "chips": [
+     "*"
+    ],
+    "impl": "gpuGetPhysAddrWidth_TU102"
+   }
+  ],
+  "impls": {
+   "gpuGetPhysAddrWidth_GH100": {
+    "file": "src/nvidia/src/kernel/gpu/arch/hopper/kern_gpu_gh100.c",
+    "header": "hopper/gh100/hwproject.h",
+    "expr": "NV_CHIP_EXTENDED_SYSTEM_PHYSICAL_ADDRESS_BITS",
+    "bits": 52
+   },
+   "gpuGetPhysAddrWidth_TU102": {
+    "file": "src/nvidia/src/kernel/gpu/arch/turing/kern_gpu_tu102.c",
+    "header": "turing/tu102/hwproject.h",
+    "expr": "NV_CHIP_EXTENDED_SYSTEM_PHYSICAL_ADDRESS_BITS",
+    "bits": 47
+   }
+  }
+ }
+}

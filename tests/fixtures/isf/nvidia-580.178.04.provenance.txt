@@ -1,0 +1,10 @@
+tag 580.178.04
+commit c8e699821c23e4335bf23330a54a23d15cfb95e9
+built 2026-10-23T04:02:25Z in 49s on open-US-Desktop-Aegis-RS, -j8
+gcc 13.3.0 (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0)
+make GNU Make 4.3
+dwarf2json dwarf2json 0.9.0 sha256 6c5a6c9c1a445468271a88b0209d3493608c599e5be38eb3cc99a9362b12358f
+flags: production + -g via EXTRA_CFLAGS=-g (no DEBUG=1); src/nvidia only, no kernel headers
+sha256 nv-kernel.o f1634d44bf2b8e7cdf390c77c4a4124b7f3415775957afd38d95a78cf1c16b05
+sha256 nvidia-580.178.04.json 2c15fd961ccb3c640ec04a98671f00e733c866398aa752f0dc5cd525df1db3dc
+sha256 nvidia-580.178.04.json.gz ee6f1a52ebf6f0c1f475736cafab938ceee9ec7e8f30bdbf410b6d4cd36c3511

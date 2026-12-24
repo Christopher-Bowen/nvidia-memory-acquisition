@@ -1,0 +1,25 @@
+NVIDIA memory acquisition — private development snapshot
+
+Original acquisition tooling is extracted from Christopher-Bowen/volatility-nvidia-preparation.
+provenance/import.json records the exact source commit and per-file hashes.
+The nvf-rmread sources retain their GPL-2.0 SPDX notices. The source audits in
+docs identify the nvfbce design ancestry and NVIDIA interfaces used by the reader.
+
+The analysis framework, Volatility 3, AVML, NVIDIA driver sources and CUDA
+libraries are separate dependencies and retain their own licenses. They are not
+relicensed by this repository. No driver code, driver binary or RAM/VRAM capture
+is bundled. The synthetic-object builders under tests/support are test support.
+
+tests/fixtures contains NVIDIA-derived symbol layouts and generated constant
+tables for eight driver releases. The provenance files and table source hashes
+identify their inputs. These are test fixtures, not a live-capture qualification
+or a set of installed-driver binaries. Additional unaudited releases exercise
+missing fields, unsupported constants, version refusal and NVOC bitfield layouts;
+their presence does not extend the reader's acquisition allowlist.
+
+NVIDIA open GPU kernel modules:
+https://github.com/NVIDIA/open-gpu-kernel-modules
+
+The relevant per-file NVIDIA notices apply. For generated driver material
+without its own notice, the upstream COPYING supplies default MIT terms.
+NVIDIA notices and the MIT permission text are retained in LICENSES/NVIDIA-MIT.txt.

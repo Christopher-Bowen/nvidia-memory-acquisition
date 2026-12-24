@@ -1,0 +1,10 @@
+tag 515.105.01
+commit 21c357a47156af85a2488428d4a604535ab34c7c
+built 2026-10-23T03:58:59Z in 24s on open-US-Desktop-Aegis-RS, -j8
+gcc 13.3.0 (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0)
+make GNU Make 4.3
+dwarf2json dwarf2json 0.9.0 sha256 6c5a6c9c1a445468271a88b0209d3493608c599e5be38eb3cc99a9362b12358f
+flags: production + -g via CFLAGS='-Wall -g' in the environment (this utils.mk has no EXTRA_CFLAGS) (no DEBUG=1); src/nvidia only, no kernel headers
+sha256 nv-kernel.o 43315b6b23827eb091b0d3e752b2ed21e717c37d5cdf613f9071e2a20cf7e1a7
+sha256 nvidia-515.105.01.json 9291b515c72ca724f9d5cecb666da5fc1013b7cd68050937afe24437d8a355e9
+sha256 nvidia-515.105.01.json.gz 51fded937b4f3f4ef61617b51e6ec77f4e7316bd35f97051ca653dd030c116c0

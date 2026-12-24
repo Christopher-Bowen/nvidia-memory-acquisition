@@ -1,0 +1,19 @@
+tag 595.71.05
+commit 51edebee79919b54f498c19a0be31982cd97646e
+built nv-kernel.o on the Blackwell host; build duration and make version not recorded in the export
+imported 2026-11-11 from profiles/nvidia-595.71.05-open-x86_64 in the verified 2026-11-09 export; original ISF/table bytes preserved
+gcc 15.2.0 (gcc (Ubuntu 15.2.0-4ubuntu4) 15.2.0)
+dwarf2json dwarf2json 0.9.0 sha256 c7f6ea73bba2142f8ab51f1db434c0d05e6028da3a63018c1a9a97faba237ec4
+dwarf2json-commit 9f14607e0d339d463ea725fbd5c08aa7b7d40f75
+flags: production + -g via EXTRA_CFLAGS=-g (no DEBUG=1); src/nvidia only, no kernel headers
+repair six symbols-only null subtypes already repaired in the export; the original JSON hash reconstructs and current repair output is byte-identical
+export-provenance nvidia-595.71.05.export.txt
+export-profile nvidia-595.71.05.export-profile.json
+source-archive analysis/nvidia-open-595.71.05-source.tar.gz
+sha256 nv-kernel.o a1ebeef2f486fe73ba89255da02911d4fb852557ae3d6a053dea8e952cbc9778
+sha256 nvidia-595.71.05.json bf989a2ce9a4e70ed8ea7dbcc84be8e2012a1343905a4ebc97f9fddda0b6ede6
+sha256 nvidia-595.71.05.json.gz dbbd40afc068f3517b98e08cdfb1585dee87452f6a8cebe5d952d7931cc06807
+sha256 nvidia-595.71.05.raw.json ccf7291771318d3b7f451c49739a4ef09379ee018bebef75dcc51c250842229e
+sha256 nvidia-595.71.05.export.txt 8f3e3b4711717018499d521a9b6deb3c9ba3cb7339dbe9e4567f6206f169ea92
+sha256 nvidia-595.71.05.export-profile.json 35c18ce1e79291200d803599f16883cd884e9cb7eaa310cde1fefca43ad62d7d
+sha256 nvidia-open-595.71.05-source.tar.gz 94eda30de7644b43348e4a472291d28c041cae485b89cca823f17b2624b46716

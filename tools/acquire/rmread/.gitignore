@@ -1,0 +1,12 @@
+# build products (README: build in a copy under the run directory)
+*.o
+*.ko
+*.mod
+*.mod.c
+*.cmd
+.*.cmd
+Module.symvers
+modules.order
+.tmp_versions/
+nvf-rmread
+nvf_rmread_harness
