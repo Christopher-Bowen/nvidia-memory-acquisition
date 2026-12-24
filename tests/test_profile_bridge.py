@@ -9,6 +9,8 @@ from nvf_acquisition import prepare_profile as bridge
 from nvf_acquisition.rmread_layout import LayoutRefused, write as write_layout
 from nvf_acquisition.source_constants import define_value
 from .support.profile_fixture import _pack
+from nvf_acquisition import rmread_layout
+from nvf_acquisition.profile_snapshot import snapshot
 
 
 @pytest.fixture
@@ -29,6 +31,8 @@ def inputs(tmp_path, monkeypatch):
     answers = {("rev-parse", "--show-toplevel"): str(tree), ("rev-parse", "HEAD"): table["commit"],
                ("status", "--porcelain", "--untracked-files=all"): ""}
     monkeypatch.setattr(bridge, "_git", lambda tree, *args: answers[args])
+    committed = {"src/constants.h": (tree / "src/constants.h").read_bytes()}
+    monkeypatch.setattr(bridge, "_committed_bytes", lambda tree, commit, name: committed[name])
     return profile, tree, answers
 
 
@@ -87,3 +91,74 @@ def test_capture_uses_installed_framework_plugin_path():
     from .test_capture_session import S
     assert S.framework_asset("plugins") == asset("plugins")
     assert (S.framework_asset("plugins") / "linux/nvidia/facts.py").is_file()
+
+
+def test_prepare_copies_the_verified_inputs_when_the_parent_is_rebuilt(inputs, tmp_path, monkeypatch):
+    profile, tree, _ = inputs
+    original = profile.verified_bytes("provenance")
+    extract = bridge.rmread_constants
+
+    def rebuilding(*args):
+        profile.path("provenance").write_text("a different build\n")
+        return extract(*args)
+
+    monkeypatch.setattr(bridge, "rmread_constants", rebuilding)
+    result = Profile.load(bridge.prepare(profile.root, tree, tmp_path / "acquisition"))
+    assert result.verified_bytes("provenance") == original
+    assert result.doc["acquisition_parent"]["profile_json_sha256"] == profile.manifest_sha256
+
+
+def test_snapshot_refuses_inputs_changed_since_profile_verification(inputs):
+    profile, _, _ = inputs
+    profile.path("provenance").write_text("changed\n")
+    with pytest.raises(ValueError, match="sha256 changed"):
+        with snapshot(profile):
+            pytest.fail("changed inputs must not be used")
+
+
+def test_source_header_must_match_the_recorded_commit_even_when_status_is_clean(inputs, tmp_path):
+    profile, tree, _ = inputs
+    path = tree / "src/constants.h"
+    path.write_text(path.read_text() + "\n/* local edit */\n")
+    with pytest.raises(ValueError, match="differs from the recorded commit"):
+        bridge.prepare(profile.root, tree, tmp_path / "acquisition")
+    assert not (tmp_path / "acquisition").exists()
+
+
+def test_layout_does_not_replace_a_file_created_during_generation(tmp_path, monkeypatch):
+    profile = _pack(tmp_path / "analysis")
+    out = tmp_path / "layout.txt"
+    generate = rmread_layout.layout
+
+    def competing_writer(*args):
+        result = generate(*args)
+        out.write_text("existing layout\n")
+        return result
+
+    monkeypatch.setattr(rmread_layout, "layout", competing_writer)
+    with pytest.raises(LayoutRefused, match="written once"):
+        write_layout(profile.root, out)
+    assert out.read_text() == "existing layout\n"
+
+
+def test_layout_cli_reports_a_missing_profile_without_a_traceback(tmp_path, capsys):
+    assert rmread_layout.main([str(tmp_path / "missing"), "-o", str(tmp_path / "layout")]) == 1
+    assert "no profile.json" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("tag", rmread_layout.AUDITED)
+def test_profile_bridge_with_the_exact_real_driver_source(tmp_path, tag):
+    from .test_rmread import NV_SRC
+    tree = NV_SRC / f"ogkm-{tag}"
+    if not (tree / ".git").exists():
+        pytest.skip(f"set NVF_OGKM_DIR to the parent of ogkm-{tag}")
+    profile = _pack(tmp_path / "analysis", tag)
+    tables = json.loads(profile.verified_bytes("rm_tables"))
+    expected = tables.pop("rmread")["values"]
+    profile.path("rm_tables").write_text(json.dumps(tables))
+    doc = json.loads((profile.root / "profile.json").read_text())
+    doc["files"]["rm_tables"]["sha256"] = hashlib.sha256(profile.path("rm_tables").read_bytes()).hexdigest()
+    (profile.root / "profile.json").write_text(json.dumps(doc))
+    result = Profile.load(bridge.prepare(profile.root, tree, tmp_path / "acquisition"))
+    assert json.loads(result.verified_bytes("rm_tables"))["rmread"]["values"] == expected
+    assert write_layout(result.root, tmp_path / "layout.txt").is_file()

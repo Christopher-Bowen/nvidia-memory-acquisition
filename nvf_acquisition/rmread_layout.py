@@ -23,8 +23,8 @@ What the reader does with them (tools/acquire/rmread/README.md):
             bProtected); memmgrMemRead's TRANSFER_SURFACE {pMemDesc, offset}; the lock and transfer values (the
             tables' rmread section) and ADDR_FBMEM (the tables' address_space)
 
-Every read below is a contract item (contract/nvidia_core.yaml, section rmread and the sections it shares); the
-reads inventory (tests/test_contract_reads.py) holds the two together.
+These reads originated in the preparation repository's nvidia_core contract.
+This acquisition repository checks the writer against the shared C reader in tests/test_rmread.py.
 """
 from __future__ import annotations
 
@@ -34,6 +34,7 @@ import sys
 from pathlib import Path
 
 from nvforensics.rm.routes import first, objgpu_child
+from .profile_snapshot import snapshot
 
 SCHEMA = "nvf-rmread-layout 2"
 CLASSES = tuple("OBJSYS OBJGPUMGR OBJGPU MemoryManager CeUtils PhysicalMemory".split())   # the module's class slots
@@ -229,15 +230,20 @@ def write(profile_root, out) -> Path:
     out = Path(out)
     if out.exists():
         raise LayoutRefused(f"{out} exists: a layout is written once")
-    values = layout(Isf.load(p.path("isf")), RmTables(p.tag, path=p.path("rm_tables")))
-    meta = {"tag": p.tag, "profile": p.root.name, "profile_json_sha256": _sha256(p.root / "profile.json"),
+    with snapshot(p) as files:
+        values = layout(Isf.load(files["isf"]), RmTables(p.tag, path=files["rm_tables"]))
+    meta = {"tag": p.tag, "profile": p.root.name, "profile_json_sha256": p.manifest_sha256,
             "isf_sha256": p.doc["files"]["isf"]["sha256"], "rm_tables_sha256": p.doc["files"]["rm_tables"]["sha256"],
             "nvrm_id": p.doc.get("nvrm_id") or "", "flavor": p.key["flavor"], "arch": p.key["arch"],
             "build": p.key["build"], "writer_sha256": _sha256(Path(__file__))}
     for k, s in meta.items():               # the tool reads "meta.<k> <text>": one line, never empty
         if not s or "\n" in s or s != s.strip():
             raise LayoutRefused(f"meta.{k} is {s!r}: the layout file needs it as one line of text")
-    out.write_text(render(values, meta))
+    try:
+        with out.open("x") as stream:
+            stream.write(render(values, meta))
+    except FileExistsError:
+        raise LayoutRefused(f"{out} exists: a layout is written once") from None
     return out
 
 
@@ -248,7 +254,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     try:
         path = write(a.profile, a.out)
-    except LayoutRefused as e:
+    except (ValueError, OSError) as e:
         print(f"no layout — {e}", file=sys.stderr)
         return 1
     print(f"layout {path} ({path.stat().st_size} bytes)")

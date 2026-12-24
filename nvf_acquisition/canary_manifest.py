@@ -18,11 +18,16 @@ def validate_manifest(doc: dict, path="manifest") -> dict:
         raise ValueError(f"{path}: canary manifest must be an object")
     if doc.get("schema") != SCHEMA:
         raise ValueError(f"{path}: not a canary manifest ({SCHEMA}): schema {doc.get('schema')!r}")
-    if not doc.get("self_check_ok"):
+    if doc.get("self_check_ok") is not True:
         raise ValueError(f"{path}: the canary's own self-check failed; nothing it holds can test the tool")
     missing = [k for k in ("run_id", "pid", "buffers") if k not in doc]
     if missing:
         raise ValueError(f"{path}: the manifest lacks {', '.join(missing)}: not a canary manifest the rules can judge")
+    if type(doc["pid"]) is not int or doc["pid"] <= 0:
+        raise ValueError(f"{path}: canary pid must be a positive integer")
+    run_id = _h(doc["run_id"])
+    if not 0 <= run_id < 1 << 64:
+        raise ValueError(f"{path}: canary run_id must fit an unsigned 64-bit record field")
     if not isinstance(doc["buffers"], list) or not doc["buffers"]:
         raise ValueError(f"{path}: the manifest holds no buffers: nothing to judge (an empty canary is a skip, never a "
                          "pass; review R2, gate R123)")

@@ -38,7 +38,8 @@
  * stops after step 2, before any device is opened (the suite runs the tool's own checks with it, on any machine).
  *
  * Exit 0: OUT holds the whole range. 1: refused before anything was read. 2: a read failed; OUT holds what was read
- * before it. The exit code is reported, not a gate: the session gates on the file (size, holes) and the kernel log.
+ * before it. A successful exit is required alongside the file and kernel-log gates; a complete file alone does
+ * not establish that its final flush succeeded.
  */
 #define _GNU_SOURCE
 #include <errno.h>
@@ -445,7 +446,7 @@ int main(int argc, char **argv)
 		die(1, "-s 0x%llx lies below the descriptor's start 0x%llx", start, (unsigned long long)inf.desc_base);
 
 	/* 5. the reads */
-	out = open(outpath, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0644);
+	out = open(outpath, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
 	if (out < 0)
 		die(1, "%s: %s", outpath, strerror(errno));
 	buf = aligned_alloc(4096, NVF_RMREAD_MAX_CHUNK);
@@ -492,7 +493,11 @@ int main(int argc, char **argv)
 		if (done % (1ull << 30) < want || done == length)
 			printf("  0x%llx / 0x%llx\n", done, length);
 	}
-	if (fsync(out) || close(out)) {
+	if (fsync(out)) {
+		fprintf(stderr, "nvf-rmread: fsync %s: %s\n", outpath, strerror(errno));
+		rc = 2;
+	}
+	if (close(out)) {
 		fprintf(stderr, "nvf-rmread: %s: %s\n", outpath, strerror(errno));
 		rc = 2;
 	}

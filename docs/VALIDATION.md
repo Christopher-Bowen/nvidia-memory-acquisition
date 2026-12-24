@@ -1,4 +1,60 @@
-# Initial extraction validation — 2026-12-24
+# Review validation — 2026-12-24
+
+**466 tests passed, zero skipped, in 83.40 seconds.** This includes all 17
+driver-source tests skipped at initial extraction and 39 additional cases after
+review. The baseline was 410 passed / 17 skipped. The separate framework remains
+pinned to `850248db8b0c87c7f71ed96471a7d16dbf5d0a98`.
+
+See the [review report](reviews/2026-12-24-acquisition-review.md) for findings,
+fixes, source commits and scope. The machine-readable receipt is
+`provenance/review-validation-20261224.json`.
+
+## Reproduction
+
+Install the project and development dependencies as described in the README.
+Provide clean NVIDIA source checkouts named `ogkm-<version>` for 550.163.01,
+570.133.07, 575.64.05, 580.178.04 and 595.71.05 under one directory; their exact
+commits are listed in the review report. This validation used Python 3.12.3,
+pytest 9.2.0 and GCC 13.3.0. Both installed test-kernel header trees were present.
+
+```sh
+NVF_OGKM_DIR=/path/to/driver-sources python -m pytest \
+    -o addopts='' -q -ra --tb=short --show-capture=no
+python tools/verify_import.py
+python -m pip check
+python -m build --sdist --wheel
+```
+
+The suite covers fake-host capture sequencing/refusal and failure sealing,
+multi-GPU selection, shared C reader checks over synthetic RM objects, actual
+client builds against each audited driver's headers, mocked client preflight and
+control calls, the fake-CUDA canary, profile preparation and layout generation.
+Four new bridge integrations use real audited source headers with explicit
+fixture profiles and compare generated constants with expected values.
+
+Kernel modules compiled against **6.8.0-106-generic** and
+**6.8.0-107-generic** with `W=1 KCFLAGS=-Werror`. Client builds use
+`-Wall -Wextra -Werror`. No module was loaded.
+
+## Distribution and provenance
+
+All 59 imported-file hashes pass. Original source hashes are preserved; the
+extracted-file hashes and adaptations now record the reviewed changes. Python
+compilation, dependency consistency and Git whitespace checks pass.
+
+The source archive and helper wheel build successfully. The archive is checked
+against every repository source file and for unwanted acquisition/build output.
+The wheel's helpers and entry points are checked from a separate installation
+directory outside the checkout, using the installed pinned framework and its
+Facts-plugin asset path. The wheel contains Python helpers; the source archive
+or checkout remains necessary for the C reader and capture/canary scripts.
+
+No fresh RAM/VRAM acquisition, device open, driver load, INFO operation, CUDA
+workload or hardware qualification was performed. Real-source bridge tests use
+synthetic profile build identities; they are not live-use profile qualification.
+Historical audit documents retain their original scope.
+
+## Initial extraction record (before review)
 
 **410 tests passed; 17 optional driver-source tests skipped.** The combined suite
 completed in one run against a separately installed analysis framework pinned to

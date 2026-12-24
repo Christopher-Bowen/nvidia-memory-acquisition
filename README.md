@@ -69,7 +69,7 @@ saved bytes and do not establish a single-instant snapshot.
 | `tools/canary/` | Controlled CUDA allocation workload and self-check |
 | `tests/` | Fake-host, synthetic-memory, C harness and optional build tests |
 | `provenance/import.json` | Source revision and per-file import hashes |
-| `docs/VALIDATION.md` | Extraction checks and limits |
+| `docs/VALIDATION.md` | Review validation and limits |
 
 Use `NVF_OGKM_DIR=/path/to/sources` for tests that compile the client; it expects
 children named `ogkm-<driver-version>`. Optional build tests skip with a reason

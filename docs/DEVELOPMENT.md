@@ -5,7 +5,7 @@ in the local preparation history and is not asserted to be preparation's remote
 main. Original source hashes remain alongside hashes of the extracted files.
 The C reader, shared checks and build files were imported byte-for-byte.
 
-Python adjustments are limited to the repository split: acquisition helpers have
+The initial Python adjustments handled the repository split: acquisition helpers have
 their own namespace, capture uses the installed framework's plugin path and
 `Acquisition.from_manifest`, and the layout writer uses an acquisition table
 adapter. The macro parser and manifest validation functions are selected from
@@ -15,10 +15,15 @@ their original modules. Synthetic test helpers and their layouts stay under
 `nvf-acquisition-profile` handles the release framework's omission of acquisition
 constants. It verifies a clean driver checkout, matching driver version and
 source commit, extracts constants using the inherited parser, checks that the
-source remained unchanged, validates the resulting reader layout, and writes a
+source remained unchanged, compares each selected header with its Git object,
+validates the resulting reader layout, and writes a
 new hashed profile. It never modifies the input analysis profile. An existing
 output directory is refused. Runtime profile generation needs actual matching
 driver source; test fixtures do not extend the audited reader versions.
+Profile preparation and layout generation consume private copies of the verified
+input bytes, so a concurrent rebuild cannot silently change their provenance.
+Post-import fixes and their regression checks are recorded in
+`docs/reviews/2026-12-24-acquisition-review.md`.
 
 ## Local checks
 

@@ -13,14 +13,24 @@ from nvforensics.profile import Profile, ProfileError, write
 from .rmread_layout import AUDITED, LayoutRefused, layout
 from .source_constants import rmread_constants
 from .tables import RmTables
+from .profile_snapshot import snapshot
 
 
 def _git(tree, *args):
     return subprocess.check_output(["git", "-C", str(tree), *args], text=True).strip()
 
 
+def _committed_bytes(tree, commit, name):
+    return subprocess.check_output(["git", "-C", str(tree), "show", f"{commit}:{name}"])
+
+
 def prepare(profile_dir, source_dir, out):
     profile = Profile.load(profile_dir)
+    with snapshot(profile) as files:
+        return _prepare(profile, files, source_dir, out)
+
+
+def _prepare(profile, files, source_dir, out):
     tree = Path(source_dir).resolve()
     if profile.tag not in AUDITED:
         raise ValueError(f"driver {profile.tag} is not source-audited for acquisition")
@@ -31,18 +41,27 @@ def prepare(profile_dir, source_dir, out):
     version = re.search(r"^NVIDIA_VERSION\s*=\s*(\S+)", (tree / "version.mk").read_text(), re.M)
     if version is None or version.group(1) != profile.tag:
         raise ValueError("driver source version does not match the profile")
-    raw = json.loads(profile.path("rm_tables").read_text())
+    raw = json.loads(files["rm_tables"].read_text())
     commit = _git(tree, "rev-parse", "HEAD")
     if raw.get("commit") != commit:
         raise ValueError("driver source commit does not match the profile's RM tables")
     hashes = {}
+    header_root = files["rm_tables"].parent / "source-headers"
 
     def note(name):
         path = tree / name
         if not path.resolve().is_relative_to(tree):
             raise ValueError(f"source header escapes driver checkout: {name}")
-        hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest()
-        return path
+        raw_header = path.read_bytes()
+        # Git status omits ignored files and can omit tracked worktree changes.
+        # Bind the actual parser input to the recorded commit's bytes directly.
+        if raw_header != _committed_bytes(tree, commit, name):
+            raise ValueError(f"source header differs from the recorded commit: {name}")
+        hashes[name] = hashlib.sha256(raw_header).hexdigest()
+        copied = header_root / name
+        copied.parent.mkdir(parents=True, exist_ok=True)
+        copied.write_bytes(raw_header)
+        return copied
 
     try:
         values, headers, absent = rmread_constants(tree, note)
@@ -66,8 +85,7 @@ def prepare(profile_dir, source_dir, out):
         table = Path(tmp) / "rm_tables.json"
         table.write_text(json.dumps(raw, indent=2, sort_keys=True) + "\n")
         from nvforensics.isf import Isf
-        layout(Isf.load(profile.path("isf")), RmTables(profile.tag, path=table))
-        files = {kind: profile.path(kind) for kind in profile.doc["files"]}
+        layout(Isf.load(files["isf"]), RmTables(profile.tag, path=table))
         files["rm_tables"] = table
         meta = {k: v for k, v in profile.doc.items() if k not in ("schema", "name", "key", "files")}
         meta["acquisition_parent"] = {"profile_json_sha256": profile.manifest_sha256, "source_commit": commit}

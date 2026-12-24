@@ -516,6 +516,7 @@ def test_a_read_is_refused_outside_the_descriptor_the_end_and_clear_of_protected
     ("const.MEMDESC_FLAGS_PHYSICALLY_CONTIGUOUS", 0x300, "the contiguous flag 0x300 is not one bit"),
     ("transfer_surface.size", 0x48, "TRANSFER_SURFACE 0x48"),
     ("nvoc.classid_bits", 33, "classId bits 33 at 0 do not fit a u32"),
+    ("nvoc.classid_shift", 0xffffffff, "classId bits 32 at 4294967295 do not fit a u32"),
     ("objsys.pGpuMgr", 1 << 20, "an object offset past 0x100000"),
     ("const.TRANSFER_FLAGS_PREFER_CE", 0, "TRANSFER_FLAGS_PREFER_CE 0 is not one bit"),
     ("const.TRANSFER_FLAGS_PREFER_CE", 0x41, "TRANSFER_FLAGS_PREFER_CE 0x41 is not one bit"),

@@ -202,6 +202,7 @@ class FakeBox(S.Box):
             self.xids += 1
         if out.name in self.canary_dies_in:
             self.alive_pids.pop(CANARY_PID, None)
+        return getattr(self, "avml_exit", 0)
 
     def resolve_lib(self, binary, libdir, soname):
         self.libdirs.append(libdir)
@@ -516,7 +517,7 @@ def test_a_bound_is_refused_unless_this_boot_matches_the_reference(env, change, 
 
 def test_a_short_ram_image_stops_the_session(env, monkeypatch):
     assert env.init() == 0 and env.canary() == 0
-    monkeypatch.setattr(env.box, "avml", lambda avml, out: out.write_bytes(b"\x01" * (MEMTOTAL // 2)))
+    monkeypatch.setattr(env.box, "avml", lambda avml, out: (out.write_bytes(b"\x01" * (MEMTOTAL // 2)), 0)[1])
     assert env.T("ram1") == 1
     assert not env.doc()["steps"]["ram1"]["gates"]["ram_size"]["ok"]
     assert env.T("ram1") == 1                                   # it acted: final
@@ -1071,13 +1072,82 @@ def test_each_rmread_gate_in_vram_stops_the_session_and_the_module_is_unloaded(e
         assert env.T("vram", "--min-mib-s", "1") == 0           # nothing loaded or read: it may run again
 
 
-def test_the_tools_exit_code_is_recorded_and_never_decides(env):
-    """Exit codes are not pass/fail (the tool's own header says so too): the file's gates and the kernel log's
-    decide, and the code is kept for the record."""
-    _rm(env, dumper=False)
+@pytest.mark.parametrize("step,name", [("vram", "vram.raw"), ("armb", "vram_b.raw"), ("vramx", "vramx.raw")])
+def test_rmread_failure_refuses_even_a_complete_dense_file(env, step, name):
+    if step == "vramx":
+        assert env.init(reader="dumper", rmread=True) == 0 and env.canary() == 0
+        assert env.T("ram1") == 0 and env.bound() == 0
+    else:
+        _rm(env, dumper=False)
+    if step != "vram":
+        assert env.T("vram", "--min-mib-s", "1") == 0 and env.T("ram2") == 0
     env.box.rmread_exit = 2
-    assert env.T("vram", "--min-mib-s", "1") == 0
-    assert env.doc()["steps"]["vram"]["reads"]["vram_tail.raw"]["exit"] == 2
+    args = [] if step == "armb" else ["--min-mib-s", "1"]
+    assert env.T(step, *args) == 1
+    rec = env.doc()["steps"][step]
+    assert rec["reads"][name]["exit"] == 2 and not rec["pass"]
+    assert rec["gates"][f"{name}_no_holes"]["ok"]
+    assert not rec["gates"][f"{name}_reader_exit"]["ok"]
+    assert not env.box.loaded
+    assert env.T(step, *args) == 1  # no retry after reading
+    del env.box.alive_pids[CANARY_PID]
+    assert env.T("seal") == 0 and not env.doc()["sealed"]["capture_pass"]
+
+
+@pytest.mark.parametrize("existing", [False, True])
+def test_session_directory_is_private_even_with_a_permissive_umask(env, existing):
+    if existing:
+        env.sess.mkdir(mode=0o755)
+    previous = os.umask(0)
+    try:
+        assert env.init() == 0
+    finally:
+        os.umask(previous)
+    assert env.sess.stat().st_mode & 0o777 == 0o700
+
+
+@pytest.mark.parametrize("step", ["ram1", "ram2", "armb"])
+@pytest.mark.parametrize("failure", ["changed_binary", "nonzero_exit"])
+def test_ram_steps_refuse_changed_or_failed_avml(env, step, failure):
+    assert env.init() == 0 and env.canary() == 0
+    if step != "ram1":
+        assert env.T("ram1") == 0 and env.bound() == 0 and env.T("vram", "--min-mib-s", "1") == 0
+    if step == "armb":
+        assert env.T("ram2") == 0
+    if failure == "changed_binary":
+        (env.tools / "avml").write_bytes(b"a different AVML build")
+    else:
+        env.box.avml_exit = 1
+    assert env.T(step) == 1
+    rec = env.doc()["steps"][step]
+    gate = "avml_unchanged" if failure == "changed_binary" else "avml_exit"
+    assert not rec["gates"][gate]["ok"] and not rec["pass"]
+    assert bool(rec.get("acted")) == (failure == "nonzero_exit")
+
+
+@pytest.mark.parametrize("step", ["vram", "armb", "vramx"])
+def test_root_owned_vram_is_readable_before_content_checks(env, monkeypatch, step):
+    assert env.init(reader="dumper" if step == "vramx" else "rmread", rmread=True) == 0
+    assert env.canary() == 0 and env.T("ram1") == 0 and env.bound() == 0
+    if step != "vram":
+        assert env.T("vram", "--min-mib-s", "1") == 0 and env.T("ram2") == 0
+    capture = env.box.rmread
+
+    def private_output(tool, layout, start, length, out, log):
+        result = capture(tool, layout, start, length, out, log)
+        out.chmod(0o600)
+        return result
+
+    monkeypatch.setattr(env.box, "rmread", private_output)
+    read = S._nonzero
+
+    def operator_read(path, *args):
+        assert path.stat().st_mode & 0o444 == 0o444, "root-owned bytes are not yet readable by the operator"
+        return read(path, *args)
+
+    monkeypatch.setattr(S, "_nonzero", operator_read)
+    args = [] if step == "armb" else ["--min-mib-s", "1"]
+    assert env.T(step, *args) == 0
 
 
 def test_armb_reads_with_the_sessions_reader_and_unloads_it_after_a_failed_gate(env):

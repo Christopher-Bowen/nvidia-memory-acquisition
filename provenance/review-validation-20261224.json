@@ -1,0 +1,59 @@
+{
+  "schema": "nvidia-acquisition-review/1",
+  "date": "2026-12-24",
+  "baseline_commit": "0e76c68b04cf29dd5d4f6723f9e27a077fc36113",
+  "framework_commit": "850248db8b0c87c7f71ed96471a7d16dbf5d0a98",
+  "previously_skipped": {
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 2.552,
+    "junit_sha256": "0cc8b36d1cc8d0ee933a09866a9dc22383c8d800c515173f7ef1b112fb76f921"
+  },
+  "final_suite": {
+    "tests": 466,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 83.402,
+    "junit_sha256": "aab701402fa94dad3d45b4e58f69099eb2c5353d2f5a23432e4c53a855dfa7a0"
+  },
+  "driver_sources": [
+    {
+      "tag": "550.163.01",
+      "commit": "23e9e7621487fe632040a370249f690a456967dd",
+      "clean": true
+    },
+    {
+      "tag": "570.133.07",
+      "commit": "c5e439fea4fe81c78d52b95419c30cabe44e48fd",
+      "clean": true
+    },
+    {
+      "tag": "575.64.05",
+      "commit": "d89031330084ad34dbfe15997454a4bb1674e0b1",
+      "clean": true
+    },
+    {
+      "tag": "580.178.04",
+      "commit": "c8e699821c23e4335bf23330a54a23d15cfb95e9",
+      "clean": true
+    },
+    {
+      "tag": "595.71.05",
+      "commit": "51edebee79919b54f498c19a0be31982cd97646e",
+      "clean": true
+    }
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "pytest": "9.2.0",
+    "gcc": "13.3.0",
+    "kernel_build_headers": [
+      "6.8.0-106-generic",
+      "6.8.0-107-generic"
+    ]
+  },
+  "live_hardware_operations": false
+}
