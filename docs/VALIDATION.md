@@ -1,13 +1,28 @@
-# Review validation — 2026-12-24
+# Acquisition validation — 2026-12-24
 
-**466 tests passed, zero skipped, in 83.40 seconds.** This includes all 17
-driver-source tests skipped at initial extraction and 39 additional cases after
-review. The baseline was 410 passed / 17 skipped. The separate framework remains
+**466 tests passed, zero failures, zero errors and zero skipped, in 83.60 seconds**
+on synced `main` at `274977043deaa49a6afa9a6577acbe4fe052a69a`, the merge commit
+for [PR #1](https://github.com/Christopher-Bowen/nvidia-memory-acquisition/pull/1).
+This includes all 17 driver-source tests skipped at initial extraction and 39
+additional cases after review. The baseline was 410 passed / 17 skipped. The separate framework remains
 pinned to `850248db8b0c87c7f71ed96471a7d16dbf5d0a98`.
 
 See the [review report](reviews/2026-12-24-acquisition-review.md) for findings,
 fixes, source commits and scope. The machine-readable receipt is
 `provenance/review-validation-20261224.json`.
+
+## Merged main verification
+
+The complete suite was rerun after syncing the local checkout to `origin/main`.
+All five pinned NVIDIA source checkouts were clean and both kernel-header trees
+were available. Pytest exited 0; its JUnit report records 466 tests with no
+failures, errors or skips. The branch remained `main` at the merge commit above,
+and the working tree remained clean after the run.
+
+The receipt's `main_branch_suite` entry records this run's exact duration
+(83.598 seconds), tested commit, final checkout state and hashes of the JUnit
+report and console log. The earlier review-branch result (466 passed, zero
+skipped in 83.40 seconds) is preserved in `final_suite`.
 
 ## Reproduction
 

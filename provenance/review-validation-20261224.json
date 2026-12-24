@@ -19,6 +19,20 @@
     "seconds": 83.402,
     "junit_sha256": "aab701402fa94dad3d45b4e58f69099eb2c5353d2f5a23432e4c53a855dfa7a0"
   },
+  "main_branch_suite": {
+    "commit": "274977043deaa49a6afa9a6577acbe4fe052a69a",
+    "branch": "main",
+    "head_after": "274977043deaa49a6afa9a6577acbe4fe052a69a",
+    "working_tree_clean": true,
+    "exit_code": 0,
+    "tests": 466,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 83.598,
+    "junit_sha256": "bbc4404a30ae440859dc8d5cdeec6468d487db68e76912c7b6095baa5ab29c8d",
+    "log_sha256": "aaf204d193c4d72ebb1297f56ea47e100289d56f869774413bbb2f373896cc7d"
+  },
   "driver_sources": [
     {
       "tag": "550.163.01",
