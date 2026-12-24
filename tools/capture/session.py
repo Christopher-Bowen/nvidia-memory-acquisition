@@ -56,7 +56,7 @@ descriptor must start at 0 and hold the bound; then no new Xid line. Each read r
 facts' too, and the files are hashed once more after the reads. The module is unloaded after the step's reads
 whatever happened, Ctrl-C included (the tool is stopped first, rmmod retried while the module is in use); a failed
 unload fails a step nothing else failed and is recorded otherwise. The tool's output goes to the terminal and to
-`<image>.log`; its exit code is recorded, never gated (the gates below decide). A step that acted and failed ends the
+`<image>.log`; rmread must exit successfully as well as pass the gates below. A step that acted and failed ends the
 session: only seal runs after it, and nothing after seal.
 `vramx` reads part A with the reader the session did not use and reports, never gates, how vram.raw and vramx.raw
 differ (VRAM changes between two reads): the canary check runs on both images afterwards.
@@ -253,8 +253,8 @@ class Box:
     def on_root_fs(self, path: Path) -> bool:
         return os.stat(path).st_dev == os.stat("/").st_dev
 
-    def avml(self, avml: str, out: Path) -> None:
-        self.root(avml_argv(avml, out), check=False)
+    def avml(self, avml: str, out: Path) -> int:
+        return self.root(avml_argv(avml, out), check=False).returncode
 
     def dump(self, dumper: str, libdir: str, start: int, length: int, out: Path) -> int:
         return self.root(dumper_argv(dumper, libdir, start, length, out), check=False).returncode
@@ -308,7 +308,7 @@ class Box:
     def seal_file(self, path: Path) -> None:
         """Read-only for everyone, root's: avml writes its image 0600 as root, and `a-w` alone left it unreadable to
         the operator (box session 2026-10-22: Volatility and the seal could not open it)."""
-        self.root(["chmod", "0444", str(path)], check=False)
+        self.root(["chmod", "0444", str(path)], check=True)
 
     def ask(self, prompt: str) -> str:
         return input(prompt)
@@ -669,6 +669,14 @@ def dumper_unchanged(s: "Session", rec: dict) -> None:
     s.gate(rec, "dumper_unchanged", got is not None and got == want, {"path": path, "at_init": want, "now": got})
 
 
+def avml_unchanged(s: "Session", rec: dict, when: str = "") -> None:
+    path = s.doc["args"]["init"]["avml"]
+    want = s.doc["tools"].get(path)
+    got = _sha256(Path(path)) if Path(path).is_file() else None
+    s.gate(rec, f"avml_unchanged{when}", got is not None and got == want,
+           {"path": path, "at_init": want, "now": got})
+
+
 def _bound_table(s: "Session") -> tuple[list[dict] | None, str | None]:
     """The FB region table the bound was taken from (facts1, hashed again), or why it cannot be had."""
     fj = s.dir / "facts1" / "nvidia_facts.json"
@@ -701,6 +709,9 @@ def rmread_run_gate(s: "Session", rec: dict, name: str, ran: dict) -> None:
     table too: the --info check, repeated for the run that wrote `name`."""
     if ran.get("reader") != "rmread":
         return
+    # A complete, dense file does not establish successful fsync/close. This
+    # client's nonzero status is a failure in addition to the evidence gates.
+    s.gate(rec, f"{name}_reader_exit", ran.get("exit") == 0, {"exit": ran.get("exit")})
     log = s.dir / ran["log"]
     _live, why = _live_against_facts(s, log.read_text(errors="replace") if log.is_file() else "")
     s.gate(rec, f"{name}_regions_are_the_facts", not why, why or f"{ran['log']}: the facts' table")
@@ -777,8 +788,8 @@ def reader_loaded(s: "Session", rec: dict, which: str, step: str, act: str):
 
 
 def read_part(s: "Session", which: str, start: int, length: int, out: Path) -> dict:
-    """One reader run over [start, start + length) into `out`, and what the run reported. Its exit code is recorded,
-    never gated: the gates are the file's and the kernel log's."""
+    """Record one read. rmread_run_gate also requires this client's successful exit;
+    the legacy external dumper retains its file and kernel-log verdicts."""
     b, a = s.box, s.doc["args"]["init"]
     if which == "dumper":
         return {"reader": "dumper", "exit": b.dump(a["dumper"], a["dumper_libdir"], start, length, out)}
@@ -865,7 +876,10 @@ def step_init(s: Session, a) -> None:
     on_root = b.on_root_fs(s.dir.parent)
     if on_root and not a.allow_root_filesystem:
         raise Stop(f"{s.dir.parent} is on the root filesystem: images go on the dump drive, nothing large on /")
-    s.dir.mkdir(exist_ok=True)
+    s.dir.mkdir(mode=0o700, exist_ok=True)
+    # This also restricts an existing empty directory or a retried init. Some
+    # root-owned capture files must become readable by the operator at seal.
+    s.dir.chmod(0o700)
     # Hash and later execute the same file, including when the supplied spelling
     # is relative or contains no slash (sudo may use a different PATH).
     a.avml = str(Path(a.avml).resolve())
@@ -993,13 +1007,16 @@ def _ram(s: Session, step: str, name: str) -> None:
     s.canary_gate(rec)
     need = int(s.doc["memtotal"] * RAM_FREE_FACTOR)
     disk_gate(s, rec, need)
+    avml_unchanged(s, rec)
     s.act(rec, f"avml {name}")
     t0, c0 = b.now(), b.clock()
-    b.avml(s.doc["args"]["init"]["avml"], out)
+    exit_code = b.avml(s.doc["args"]["init"]["avml"], out)
     t1, sec = b.now(), b.clock() - c0
     size = out.stat().st_size if out.exists() else None
-    rec["image"] = {"file": name, "bytes": size, "times": [t0, t1], "seconds": round(sec, 1)}
+    rec["image"] = {"file": name, "bytes": size, "times": [t0, t1], "seconds": round(sec, 1), "exit": exit_code}
     s.xid_gate(rec, "after")                 # first after the read: every other gate failing still leaves its verdict
+    s.gate(rec, "avml_exit", exit_code == 0, {"exit": exit_code})
+    avml_unchanged(s, rec, "_after")
     s.gate(rec, "ram_size", size is not None and size >= s.doc["memtotal"], {"bytes": size,
                                                                              "memtotal": s.doc["memtotal"]})
     s.canary_gate(rec)
@@ -1367,6 +1384,8 @@ def step_vram(s: Session, a) -> None:
             sec = b.clock() - c0
             times[name] = [t0, b.now()]
             s.xid_gate(rec, f"after_{name}")     # first (R-b A-L3: B5's rate gate failed and left no Xid verdict)
+            if out.exists():
+                b.seal_file(out)  # root's 0600 output must be readable before content/density checks
             g = s.image_gates(rec, name, out, length, start)
             rmread_run_gate(s, rec, name, rec["reads"][name])
             g["seconds"] = round(sec, 1)
@@ -1381,7 +1400,6 @@ def step_vram(s: Session, a) -> None:
                 g["ib_band_nonzero_bytes"] = _nonzero(out, lo - split, hi - split)
                 s.gate(rec, "ib_band_holds_data", g["ib_band_nonzero_bytes"] > 0,
                        {"band": [f"{lo:#x}", f"{hi:#x}"], "nonzero_bytes": g["ib_band_nonzero_bytes"]})
-            b.seal_file(out)
             gates[name] = g
     s.canary_gate(rec)
     ram1 = s.doc["steps"]["ram1"]["image"]
@@ -1419,6 +1437,7 @@ def step_armb(s: Session, a) -> None:
     s.holders_gate(rec)                      # R-b A-L6: armb reads VRAM, as vram and vramx do
     need = split + int(s.doc["memtotal"] * RAM_FREE_FACTOR)
     disk_gate(s, rec, need)
+    avml_unchanged(s, rec)
     if which == "rmread":
         reader_files_unchanged(s, rec)
     else:
@@ -1429,7 +1448,7 @@ def step_armb(s: Session, a) -> None:
         proc = start_part(s, which, 0, split, vb)
         try:
             a0 = b.clock()
-            b.avml(s.doc["args"]["init"]["avml"], rb)
+            avml_exit = b.avml(s.doc["args"]["init"]["avml"], rb)
             a1 = b.clock()
             inside = part_running(proc)      # the reader still reading when avml returned: avml was inside the dump
         except BaseException:                # R-b A-L1: avml interrupted or failing: the reader stops before unload
@@ -1438,6 +1457,7 @@ def step_armb(s: Session, a) -> None:
         rc = proc.wait()
         d1 = b.clock()
         rec["reads"] = {"vram_b.raw": {"reader": which, "exit": rc}}
+        rec["avml"] = {"exit": avml_exit}
         if which == "rmread":
             rec["reads"]["vram_b.raw"]["log"] = "vram_b.raw.log"
         # avml_ended_before_dump was `a1 <= d1`, true by construction (d1 is read after wait()): G4 PR 1's review
@@ -1445,12 +1465,15 @@ def step_armb(s: Session, a) -> None:
                           "avml_end_s": round(a1 - c0, 1), "avml_ended_before_dump": inside, "times": [t0, b.now()]}
         s.log(f"  {which} {d1 - c0:.0f} s; avml from {a0 - c0:.0f} s to {a1 - c0:.0f} s")
         s.xid_gate(rec, "after")             # first after the reads (R-b A-L3)
+        s.gate(rec, "avml_exit", avml_exit == 0, {"exit": avml_exit})
+        avml_unchanged(s, rec, "_after")
+        if vb.exists():
+            b.seal_file(vb)
         rec["vram_b"] = s.image_gates(rec, "vram_b.raw", vb, split, 0)
         rmread_run_gate(s, rec, "vram_b.raw", rec["reads"]["vram_b.raw"])
         size = rb.stat().st_size if rb.exists() else None
         s.gate(rec, "ram_size", size is not None and size >= s.doc["memtotal"], {"bytes": size})
     s.canary_gate(rec)
-    b.seal_file(vb)
     b.seal_file(rb)
     s.end(rec)
     s.log(f"armb passed: avml {'inside' if rec['overlap']['avml_ended_before_dump'] else 'outlasted'} the dump")
@@ -1486,13 +1509,14 @@ def step_vramx(s: Session, a) -> None:
         rec["reads"] = {"vramx.raw": read_part(s, which, 0, split, out)}
         sec = b.clock() - c0
         s.xid_gate(rec, "after")             # first after the read (R-b A-L3)
+        if out.exists():
+            b.seal_file(out)
         g = s.image_gates(rec, "vramx.raw", out, split, 0)
         rmread_run_gate(s, rec, "vramx.raw", rec["reads"]["vramx.raw"])
         g["seconds"], g["times"] = round(sec, 1), [t0, b.now()]
         g["MiB_s"] = round(split / MiB / sec, 1) if sec > 0 else None
         s.gate(rec, "vramx_rate", g["MiB_s"] is not None and g["MiB_s"] >= a.min_mib_s,
                {"MiB_s": g["MiB_s"], "min": a.min_mib_s})
-        b.seal_file(out)
         rec["image"] = g
     s.canary_gate(rec)
     table, bad = _bound_table(s)

@@ -420,3 +420,69 @@ def test_failed_final_managed_preparation_cannot_publish_ready(failure, tmp_path
     with pytest.raises(RuntimeError):
         canary.main(["--libcuda", "unused", "--manifest", str(manifest), "--matrix", "small"])
     assert not manifest.exists() and "READY manifest=" not in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("failure", ["address_range", "vmm_create", "vmm_reserve", "vmm_map"])
+def test_partial_canary_setup_releases_every_acquired_resource(monkeypatch, failure):
+    cuda = FakeCuda()
+    matrix = [{"kind": "cumemalloc", "name": "small", "size": 4096},
+              {"kind": "vmm", "name": "mapped", "layout": "packed", "handles": [4096, 4096]}]
+    method = getattr(cuda, failure)
+    calls = 0
+
+    def fail(*args):
+        nonlocal calls
+        calls += 1
+        if calls == (2 if failure in ("vmm_create", "vmm_map") else 1):
+            raise canary.CudaError("synthetic setup failure")
+        return method(*args)
+
+    monkeypatch.setattr(cuda, failure, fail)
+    with pytest.raises(canary.CudaError, match="synthetic setup failure"):
+        canary.run(cuda, matrix, 1, 1, log=lambda _: None)
+    assert not cuda.dev_maps and not cuda.handles and not cuda.reserved
+
+
+@pytest.mark.parametrize("failure", ["setup", "publish", "wait"])
+def test_canary_main_closes_its_context_and_frees_buffers_on_errors(tmp_path, monkeypatch, failure):
+    cuda = FakeCuda()
+    closed = []
+    monkeypatch.setattr(cuda, "close", lambda: closed.append(True))
+    monkeypatch.setattr(canary, "Cuda", lambda *args, **kw: cuda)
+    monkeypatch.setitem(canary.MATRIX, "small", [{"kind": "cumemalloc", "name": "tiny", "size": 4096}])
+
+    def fail(*args, **kw):
+        raise RuntimeError("synthetic failure")
+
+    owner, name = {"setup": (cuda, "address_range"), "publish": (canary, "publish_manifest"),
+                   "wait": (canary, "_wait")}[failure]
+    monkeypatch.setattr(owner, name, fail)
+    with pytest.raises(RuntimeError, match="synthetic failure"):
+        canary.main(["--libcuda", "unused", "--manifest", str(tmp_path / "canary.json"), "--matrix", "small"])
+    assert closed == [True] and not cuda.dev_maps
+
+
+def test_canary_manifest_is_never_overwritten_and_is_private(tmp_path, monkeypatch):
+    path = tmp_path / "canary.json"
+    canary.publish_manifest(path, {"run": 1})
+    original = path.read_bytes()
+    assert path.stat().st_mode & 0o777 == 0o600
+    with pytest.raises(FileExistsError):
+        canary.publish_manifest(path, {"run": 2})
+    assert path.read_bytes() == original and list(tmp_path.iterdir()) == [path]
+    monkeypatch.setattr(canary, "Cuda", lambda *a, **kw: pytest.fail("opened CUDA for an existing manifest"))
+    with pytest.raises(SystemExit) as exc:
+        canary.main(["--libcuda", "unused", "--manifest", str(path)])
+    assert exc.value.code == 2
+
+
+@pytest.mark.parametrize("field,value", [("self_check_ok", "false"), ("self_check_ok", 1),
+                                        ("pid", True), ("pid", 0), ("pid", "123"),
+                                        ("run_id", True), ("run_id", "-1"), ("run_id", "0x10000000000000000")])
+def test_manifest_refuses_invalid_success_and_identity_fields(field, value):
+    from nvf_acquisition.canary_manifest import validate_manifest
+    doc = {"schema": "nvf-canary/2", "self_check_ok": True, "pid": 123, "run_id": "0x1",
+           "buffers": [{"id": 1, "kind": "cumemalloc", "size": 4096}]}
+    doc[field] = value
+    with pytest.raises(ValueError):
+        validate_manifest(doc)

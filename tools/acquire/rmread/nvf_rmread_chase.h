@@ -175,7 +175,7 @@ static int nvf_layout_check(const struct nvf_rmread_layout *l, char *why)
 	    (__u64)l->classdef_classinfo + l->classinfo_size + 4 > M ||
 	    (__u64)l->classdef_classinfo + l->classinfo_classid + 4 > M)
 		return nvf_fail(why, -EINVAL, "layout: an NVOC offset past %#llx", NVF_X(M));
-	if (l->classid_bits == 0 || l->classid_bits > 32 || l->classid_shift + l->classid_bits > 32)
+	if (l->classid_bits == 0 || l->classid_bits > 32 || l->classid_shift > 32 - l->classid_bits)
 		return nvf_fail(why, -EINVAL, "layout: classId bits %u at %u do not fit a u32", l->classid_bits,
 				l->classid_shift);
 	if (l->objgpumgr_list_count == 0 || l->objgpumgr_list_count > NVF_RMREAD_MAX_GPUS)

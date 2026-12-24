@@ -41,6 +41,7 @@ import random
 import signal
 import sys
 import threading
+import tempfile
 import time
 import uuid
 from pathlib import Path
@@ -144,7 +145,11 @@ class Cuda:
         self.device_name = name.value.decode(errors="replace")
         self.ctx = ctypes.c_void_p()
         self._call("cuDevicePrimaryCtxRetain", ctypes.byref(self.ctx), self.dev)
-        self._call("cuCtxSetCurrent", self.ctx)
+        try:
+            self._call("cuCtxSetCurrent", self.ctx)
+        except BaseException:
+            self.close()
+            raise
         self.prop = _AllocProp(type=1, requestedHandleTypes=0, location=_Loc(type=1, id=self.dev))
 
     def _call(self, fn: str, *args) -> None:
@@ -197,7 +202,11 @@ class Cuda:
         self._call("cuMemMap", self.U64(va), self.SZ(size), self.SZ(0), ctypes.c_ulonglong(handle),
                    ctypes.c_ulonglong(0))
         desc = _AccessDesc(location=_Loc(type=1, id=self.dev), flags=3)        # PROT_READWRITE
-        self._call("cuMemSetAccess", self.U64(va), self.SZ(size), ctypes.byref(desc), self.SZ(1))
+        try:
+            self._call("cuMemSetAccess", self.U64(va), self.SZ(size), ctypes.byref(desc), self.SZ(1))
+        except BaseException:
+            self.vmm_unmap(va, size)
+            raise
 
     def vmm_unmap(self, va: int, size: int) -> None:
         self._call("cuMemUnmap", self.U64(va), self.SZ(size))
@@ -369,15 +378,25 @@ def _prepare_managed(cuda, bufs: list[dict]) -> dict:
 
 def run(cuda, matrix: list[dict], run_id: int, seed: int, log=print) -> tuple[dict, list]:
     """Allocate, fill and check the matrix; free the negative control. Returns (manifest buffers part, release list)."""
+    held = []
+    try:
+        return _run(cuda, matrix, run_id, seed, log, held)
+    except BaseException:
+        release(cuda, held)
+        raise
+
+
+def _run(cuda, matrix, run_id, seed, log, held):
     rng = random.Random(seed)
     gran = cuda.vmm_granularity()
-    bufs, held = [], []
+    bufs = []
     for bid, spec in enumerate(matrix, start=1):
         kind = spec["kind"]
         b = {"id": bid, "name": spec["name"], "kind": kind}
         if kind in ("cumemalloc", "freed"):
             size = spec["size"]
             va = cuda.mem_alloc(size)
+            held.append(("mem", va))
             b.update(size=size, device_va=hex(va))
             base, rsize = cuda.address_range(va)
             b["address_range"] = {"base": hex(base), "size": rsize}
@@ -386,22 +405,25 @@ def run(cuda, matrix: list[dict], run_id: int, seed: int, log=print) -> tuple[di
             if kind == "freed":
                 b.update(role=spec.get("role"), block=gran, **_standalone(va, size, gran, bufs))
                 cuda.mem_free(va)
+                held.pop()
                 b["state"] = "freed before READY"
             else:
                 b["state"] = "held"
-                held.append(("mem", va))
         elif kind == "vmm":
             slot, slots = _vmm_slots(spec, gran)
             nslots = spec.get("slots", len(slots)) if spec["layout"] == "holes" else len(slots)
             if spec["layout"] == "shuffled":
                 rng.shuffle(slots)
-            handles = [cuda.vmm_create(slot) for _ in spec["handles"]]
+            handles = []
+            for _ in spec["handles"]:
+                handle = cuda.vmm_create(slot)
+                handles.append(handle)
+                held.append(("handle", handle))
             res = cuda.vmm_reserve(slot * nslots)
             held.append(("va", res, slot * nslots))
             for h, s in zip(handles, slots):
                 cuda.vmm_map(res + s * slot, slot, h)
                 held.append(("unmap", res + s * slot, slot))
-            held += [("handle", h) for h in handles]
             mapped = sorted((s * slot, (s + 1) * slot) for s in slots)
             b.update(size=slot * nslots, device_va=hex(res), granularity=gran, slot_size=slot,
                      handles=[{"index": i, "slot": s, "va": hex(res + s * slot)} for i, s in enumerate(slots)],
@@ -467,20 +489,40 @@ def run(cuda, matrix: list[dict], run_id: int, seed: int, log=print) -> tuple[di
 
 def release(cuda, held: list) -> None:
     """Free in reverse order: mappings before handles and reservations, registrations before their memory."""
-    for item in reversed(held):
+    errors = []
+    while held:
+        item = held.pop()
         op = item[0]
-        if op == "mem":
-            cuda.mem_free(item[1])
-        elif op == "unmap":
-            cuda.vmm_unmap(item[1], item[2])
-        elif op == "handle":
-            cuda.vmm_release(item[1])
-        elif op == "va":
-            cuda.vmm_free_va(item[1], item[2])
-        elif op == "hostfree":
-            cuda.host_free(item[1])
-        elif op == "unregister":
-            cuda.host_unregister(item[1])
+        try:
+            if op == "mem":
+                cuda.mem_free(item[1])
+            elif op == "unmap":
+                cuda.vmm_unmap(item[1], item[2])
+            elif op == "handle":
+                cuda.vmm_release(item[1])
+            elif op == "va":
+                cuda.vmm_free_va(item[1], item[2])
+            elif op == "hostfree":
+                cuda.host_free(item[1])
+            elif op == "unregister":
+                cuda.host_unregister(item[1])
+        except Exception as exc:
+            errors.append(f"{op}: {exc}")
+    if errors:
+        raise CudaError("canary cleanup failed: " + "; ".join(errors))
+
+
+def publish_manifest(path: Path, doc: dict) -> None:
+    """Publish a complete manifest once; never replace an earlier run's evidence."""
+    with tempfile.NamedTemporaryFile(mode="w", prefix=f".{path.name}.", dir=path.parent, delete=False) as stream:
+        tmp = Path(stream.name)
+        try:
+            stream.write(json.dumps(doc, indent=1) + "\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+            os.link(tmp, path)
+        finally:
+            tmp.unlink()
 
 
 def _sha256(path: str) -> str:
@@ -548,25 +590,31 @@ def main(argv=None) -> int:
     ap.add_argument("--matrix", choices=sorted(MATRIX), default="default")
     ap.add_argument("--seed", type=int, default=None, help="shuffle seed (default: from the run id)")
     args = ap.parse_args(argv)
+    manifest_path = Path(args.manifest)
+    if os.path.lexists(manifest_path):
+        ap.error(f"{manifest_path} already exists: choose a new manifest")
+    if not manifest_path.parent.is_dir():
+        ap.error(f"manifest parent does not exist: {manifest_path.parent}")
     run_id = int.from_bytes(os.urandom(8), "little")
     seed = args.seed if args.seed is not None else run_id & 0xFFFFFFFF
     cuda = Cuda(args.libcuda, pci=args.gpu_pci)
     print(f"canary {args.matrix}: run {run_id:#018x}, pid {os.getpid()}, {cuda.device_name}, driver "
           f"{cuda.driver_version}", flush=True)
-    part, held = run(cuda, MATRIX[args.matrix], run_id, seed, log=lambda s: print(s, flush=True))
-    doc = manifest(cuda, args.libcuda, args.matrix, run_id, seed, part)
-    tmp = Path(args.manifest + ".tmp")
-    tmp.write_text(json.dumps(doc, indent=1) + "\n")
-    os.replace(tmp, args.manifest)
-    if not doc["self_check_ok"]:
-        print("SELF-CHECK FAILED: a buffer does not read back as written; not holding", flush=True)
-        release(cuda, held)
-        cuda.close()
-        return 2
-    print(f"READY manifest={args.manifest} pid={os.getpid()} held={doc['totals']['held_bytes']:,} B", flush=True)
-    why = _wait()
-    release(cuda, held)
-    cuda.close()
+    held = []
+    try:
+        part, held = run(cuda, MATRIX[args.matrix], run_id, seed, log=lambda s: print(s, flush=True))
+        doc = manifest(cuda, args.libcuda, args.matrix, run_id, seed, part)
+        publish_manifest(manifest_path, doc)
+        if not doc["self_check_ok"]:
+            print("SELF-CHECK FAILED: a buffer does not read back as written; not holding", flush=True)
+            return 2
+        print(f"READY manifest={args.manifest} pid={os.getpid()} held={doc['totals']['held_bytes']:,} B", flush=True)
+        why = _wait()
+    finally:
+        try:
+            release(cuda, held)
+        finally:
+            cuda.close()
     print(f"RELEASED ({why})", flush=True)
     return 0
 

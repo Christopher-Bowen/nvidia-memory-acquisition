@@ -31,8 +31,8 @@
       "source": "tools/acquire/rmread/nvf-rmread.c",
       "path": "tools/acquire/rmread/nvf-rmread.c",
       "source_sha256": "6042938721fa783ed3fe01022a4ca34faf52f0504d30583340b40c9c8037d0c6",
-      "sha256": "6042938721fa783ed3fe01022a4ca34faf52f0504d30583340b40c9c8037d0c6",
-      "adapted": false
+      "sha256": "f9e58884a6474e8ff751706aa6f3d6f4cac1242437293c464e567f4d9f3c0978",
+      "adapted": true
     },
     {
       "source": "tools/acquire/rmread/nvf_rmread.c",
@@ -45,8 +45,8 @@
       "source": "tools/acquire/rmread/nvf_rmread_chase.h",
       "path": "tools/acquire/rmread/nvf_rmread_chase.h",
       "source_sha256": "e0022f6b4b7af59791b9087f01f37cf23e369f4ff4ca9d879cddc11a206c97b2",
-      "sha256": "e0022f6b4b7af59791b9087f01f37cf23e369f4ff4ca9d879cddc11a206c97b2",
-      "adapted": false
+      "sha256": "9b2e2d03377537d3d1a5a6ebb1b392dbbe435a3a045b3d8e94af0aca450f989b",
+      "adapted": true
     },
     {
       "source": "tools/acquire/rmread/nvf_rmread_gpu.h",
@@ -94,7 +94,7 @@
       "source": "nvforensics/rm/rmread_layout.py",
       "path": "nvf_acquisition/rmread_layout.py",
       "source_sha256": "2b4aa656260770cba9d25a476f279e3ab2048b881fa2033b28d35ef1a1a6daff",
-      "sha256": "04f7edeecefec0a89a092c90dc57b88220061110f6e1cf27402821f18262df2c",
+      "sha256": "3a1f173e53fbd3c4cc6cb227e5ae7a893038d05357df72281134d18e11334b12",
       "adapted": true
     },
     {
@@ -108,14 +108,14 @@
       "source": "nvforensics/truth/canary.py",
       "path": "nvf_acquisition/canary_manifest.py",
       "source_sha256": "47086f34fa8fae2c682e142bf1c1f81a4736c6a435f899185d7f1ff38fdd76f1",
-      "sha256": "e30a35eca4986b9a393dc2afaf1d44b2cf1888450a5c2bea81893924b6770c60",
+      "sha256": "2c7fb6a7ffe69c88fb139a16ebda931d3432b7d9b3f586445941f15346dd31a8",
       "adapted": true
     },
     {
       "source": "tools/capture/session.py",
       "path": "tools/capture/session.py",
       "source_sha256": "5a79b11e1d8e3614de7993421bc47427f98398a468136e00a9b78e28483f7c13",
-      "sha256": "d7b8b37f6594bd341124474bca783cf229220320f162728c806a4deb15b13715",
+      "sha256": "928d960cf307a02daf322bd59d48fc02cc92ce2621abfd1f826861304a9db85e",
       "adapted": true
     },
     {
@@ -129,7 +129,7 @@
       "source": "tools/canary/canary.py",
       "path": "tools/canary/canary.py",
       "source_sha256": "375f34826f2f9d511cedcc9b6a11f7b5b61359651896cb0ed3282550de88193c",
-      "sha256": "73bc3612f8a160726da1f00eabaf2e61e91b795d523809fb97dcbcff592c7ceb",
+      "sha256": "19d9eafa4747e790b57c7dead68f91ce3bf6fa75f08ce78173d372ff423c7e1f",
       "adapted": true
     },
     {
@@ -150,7 +150,7 @@
       "source": "tests/test_capture_session.py",
       "path": "tests/test_capture_session.py",
       "source_sha256": "a3982d2318a8035e7d0a4ef438af5ba02e82acb996afc49f9d31b46105b56c46",
-      "sha256": "dddd0ee6fc08ee4b3f63209decc5a90944f0de89c2aba0f16100b5fd3f604634",
+      "sha256": "fa18a1057cc230f4d706f1eb8a480872f3f532675ab991accd65552d8a53fc69",
       "adapted": true
     },
     {
@@ -164,14 +164,14 @@
       "source": "tests/test_rmread.py",
       "path": "tests/test_rmread.py",
       "source_sha256": "1deeb2257f49b2536a028e1a77da45835257836c0d79f224366612cb0e129d56",
-      "sha256": "b55c5ebeec5351e5963cd4888ec5f41d80b2a81f8f893e8d98c52e0233d95f03",
+      "sha256": "4ba0bf0c9d3e50f024aabf28aa0de6bf2ed9fa05875b90386b8e112d14379b75",
       "adapted": true
     },
     {
       "source": "tests/test_canary.py",
       "path": "tests/test_canary.py",
       "source_sha256": "f84563d72e142fcc58dc5a62270447f5234b1e0ddf5ba054d3a532774f879134",
-      "sha256": "b3790f2b6716cee23f8eff78484dea22909b1bd9ad9c689d7ddc07936e90b352",
+      "sha256": "053a44aaa705ad429396c2584cf77762daa6fae1ba50dc690176bb039b754e66",
       "adapted": true
     },
     {
@@ -426,6 +426,7 @@
     "Layout uses the acquisition table adapter and reports missing acquisition constants with the preparation command.",
     "Extracted only canary manifest validation and acquisition constant parsing from larger research modules.",
     "Retained synthetic test builders and eight explicit profile fixtures under tests; adjusted fixture paths and imports.",
-    "Added profile bridge, focused integration tests, packaging, standalone documentation, licenses and import verification."
+    "Added profile bridge, focused integration tests, packaging, standalone documentation, licenses and import verification.",
+    "Post-import correctness and provenance repairs are documented in docs/reviews/2026-12-24-acquisition-review.md; original source hashes are retained."
   ]
 }

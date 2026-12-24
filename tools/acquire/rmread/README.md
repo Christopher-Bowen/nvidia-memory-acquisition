@@ -34,12 +34,13 @@ For reads, `-s START -b LENGTH -o OUT` defines the exact byte interval. Add
 requires exactly one GPU. The module takes all GPU locks per chunk even with a
 single selected GPU.
 
-Output must not exist. Byte `i` corresponds to framebuffer byte `START + i`.
+Output must not exist and is created with mode 0600. Byte `i` corresponds to framebuffer byte `START + i`.
 The default chunk is 1 MiB. On RM out-of-memory status, the client reduces the
 chunk down to one RM page; other errors stop with a partial file. The module
 refuses protected regions and reads beyond the configured end. Neither component
 fills missing data with invented bytes. Exit 0 means the requested range was
-read, 1 means pre-read refusal, and 2 means a read failed; the coordinator also
+read and its output flushed and closed successfully, 1 means pre-read refusal,
+and 2 means a read or output operation failed; the coordinator also
 checks length, density, driver health and the configured throughput floor.
 
 Use the coordinator's confirmed bound. INFO does not establish that all reported

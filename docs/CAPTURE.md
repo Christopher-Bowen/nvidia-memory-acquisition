@@ -42,12 +42,22 @@ configuration, replace `--require-comm Xorg` with `--no-desktop`. The forbidden
 process expression remains required. The coordinator invokes sudo for privileged
 operations; its Python process and the canary normally run as the operator.
 
+Init creates or restricts the session directory to mode 0700. The reader creates
+VRAM files as 0600; the coordinator makes completed outputs read-only and readable
+for inspection inside that private directory. Keep that directory protection
+when copying evidence. Both AVML and `nvf-rmread` must exit successfully; file
+size and density checks remain additional requirements. AVML is rehashed before
+and after each RAM acquisition.
+
 After init passes, start the canary in a second terminal and wait for `READY`:
 
 ```sh
 python tools/canary/canary.py --libcuda "$LIBCUDA" \
     --manifest "$SESSION/canary.json" --gpu-pci "$GPU_PCI"
 ```
+
+The canary refuses an existing manifest and releases acquired resources on setup,
+publication or holding errors. A failed attempt needs a new manifest path.
 
 Keep it holding while advancing the first terminal:
 
