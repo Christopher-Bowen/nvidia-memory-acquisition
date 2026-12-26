@@ -1,8 +1,9 @@
-# Acquisition validation — 2026-12-24
+# Acquisition validation
 
-**466 tests passed, zero failures, zero errors and zero skipped, in 83.60 seconds**
-on synced `main` at `274977043deaa49a6afa9a6577acbe4fe052a69a`, the merge commit
-for [PR #1](https://github.com/Christopher-Bowen/nvidia-memory-acquisition/pull/1).
+**466 tests passed, zero failures, zero errors and zero skipped, in 79.13 seconds**
+from the published `v0.1.0` source archive in a fresh Python virtual environment.
+The tested archive was built from release commit
+`aafce7e6fee688bc203a728fa0a5ca9d29e428a9`.
 This includes all 17 driver-source tests skipped at initial extraction and 39
 additional cases after review. The baseline was 410 passed / 17 skipped. The separate framework remains
 pinned to `850248db8b0c87c7f71ed96471a7d16dbf5d0a98`.
@@ -11,9 +12,40 @@ See the [review report](reviews/2026-12-24-acquisition-review.md) for findings,
 fixes, source commits and scope. The machine-readable receipt is
 `provenance/review-validation-20261224.json`.
 
+## Published v0.1.0 archive verification
+
+The published `nvidia_memory_acquisition-0.1.0.tar.gz` was downloaded again from
+the [v0.1.0 release](https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/tag/v0.1.0).
+Its SHA-256 and SHA-512 matched the published checksum manifests. The archive
+was installed non-editably, with its development dependencies, into a new
+Python 3.12.3 virtual environment with system site-packages disabled. The pinned
+framework was fetched and installed afresh; dependency consistency passed.
+
+The complete suite ran with pytest 9.2.0 against a fresh extraction of the
+archive, outside a Git checkout. Pytest exited 0 and reported **466 passed in
+79.13 seconds**. The JUnit report records 466 tests, zero failures, zero errors,
+zero skips and an exact duration of 79.123 seconds. The run imported no modules
+from previous workspaces, and all 96 original extracted archive files remained
+unchanged.
+
+The five clean NVIDIA source checkouts listed in the receipt were reused as
+read-only build inputs and remained unchanged. The run also used the host's
+compiler and kernel headers for 6.8.0-106-generic and 6.8.0-107-generic. This
+validates a fresh Python installation and source extraction on the existing
+host, not a newly provisioned operating system or hardware qualification.
+No live acquisition or hardware operations were performed.
+
+The receipt's `release_archive_suite` entry records the release commit, archive
+SHA-256, environment boundaries, counts, exact duration, and SHA-256 hashes of
+the JUnit report and console log. The earlier merged-main and review results
+remain recorded separately below.
+
 ## Merged main verification
 
-The complete suite was rerun after syncing the local checkout to `origin/main`.
+Before release, the complete suite passed with **466 tests, zero failures, zero
+errors and zero skips in 83.60 seconds** after syncing the local checkout to
+`origin/main` at `274977043deaa49a6afa9a6577acbe4fe052a69a`, the merge commit
+for [PR #1](https://github.com/Christopher-Bowen/nvidia-memory-acquisition/pull/1).
 All five pinned NVIDIA source checkouts were clean and both kernel-header trees
 were available. Pytest exited 0; its JUnit report records 466 tests with no
 failures, errors or skips. The branch remained `main` at the merge commit above,

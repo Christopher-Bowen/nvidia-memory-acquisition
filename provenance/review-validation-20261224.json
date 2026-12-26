@@ -33,6 +33,42 @@
     "junit_sha256": "bbc4404a30ae440859dc8d5cdeec6468d487db68e76912c7b6095baa5ab29c8d",
     "log_sha256": "aaf204d193c4d72ebb1297f56ea47e100289d56f869774413bbb2f373896cc7d"
   },
+  "release_archive_suite": {
+    "tag": "v0.1.0",
+    "release_commit": "aafce7e6fee688bc203a728fa0a5ca9d29e428a9",
+    "archive": "nvidia_memory_acquisition-0.1.0.tar.gz",
+    "archive_sha256": "30423401a37490ace452d84f559e24a910b174ba7f9407a3c24ed667d981b969",
+    "published_checksum_manifests_verified": [
+      "SHA256SUMS",
+      "SHA512SUMS"
+    ],
+    "exit_code": 0,
+    "tests": 466,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 79.123,
+    "environment": {
+      "python": "3.12.3",
+      "pytest": "9.2.0",
+      "fresh_virtual_environment": true,
+      "system_site_packages": false,
+      "non_editable_archive_installation": true,
+      "fresh_archive_extraction": true,
+      "framework_commit": "850248db8b0c87c7f71ed96471a7d16dbf5d0a98",
+      "driver_sources_reused_as_read_only_inputs": true,
+      "host_compiler_and_kernel_headers_reused": true,
+      "fresh_operating_system": false
+    },
+    "source_archive_file_count": 96,
+    "source_archive_files_unchanged": true,
+    "changed_archive_files": [],
+    "imports_from_previous_workspaces": [],
+    "driver_source_checkouts_unchanged": true,
+    "live_hardware_operations": false,
+    "junit_sha256": "a438431ef82d7dbe24db327b5bd9efd49297a271c908d37792fe3bf0f8944515",
+    "log_sha256": "522d2871d3d4e6f464cd1579b27bf125321df8e50b0d2400e67483f8379222d5"
+  },
   "driver_sources": [
     {
       "tag": "550.163.01",
