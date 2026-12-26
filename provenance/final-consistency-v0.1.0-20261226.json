@@ -1,0 +1,72 @@
+{
+  "checked_at_utc": "2026-12-26T18:30:17.767772+00:00",
+  "repository": "Christopher-Bowen/nvidia-memory-acquisition",
+  "visibility": "private",
+  "main_commit": "4583b788333f3488c1586dee77939c3578230cf9",
+  "working_tree_clean": true,
+  "tag": "v0.1.0",
+  "tag_commit": "aafce7e6fee688bc203a728fa0a5ca9d29e428a9",
+  "release_published": true,
+  "only_post_tag_changes": [
+    "docs/VALIDATION.md",
+    "provenance/review-validation-20261224.json"
+  ],
+  "release_assets_redownloaded": true,
+  "asset_sha256": {
+    "nvidia_memory_acquisition-0.1.0.tar.gz": "30423401a37490ace452d84f559e24a910b174ba7f9407a3c24ed667d981b969",
+    "SHA256SUMS": "4d3f7337692a15502dc66d6159f7216c59e6bf374d5651b76ef780655ea79df8",
+    "SHA512SUMS": "e12ab80bb4b8ad4f66a3252940377a369457f1c9b276714f9f739ab45418b4ae"
+  },
+  "both_checksum_manifests_verified": true,
+  "archive_identical_to_previously_tested_download": true,
+  "tracked_files_byte_and_executable_mode_verified": 88,
+  "archive_file_count": 96,
+  "generated_packaging_files": [
+    "PKG-INFO",
+    "nvidia_memory_acquisition.egg-info/PKG-INFO",
+    "nvidia_memory_acquisition.egg-info/SOURCES.txt",
+    "nvidia_memory_acquisition.egg-info/dependency_links.txt",
+    "nvidia_memory_acquisition.egg-info/entry_points.txt",
+    "nvidia_memory_acquisition.egg-info/requires.txt",
+    "nvidia_memory_acquisition.egg-info/top_level.txt",
+    "setup.cfg"
+  ],
+  "import_hashes_verified": 59,
+  "framework_commit": "850248db8b0c87c7f71ed96471a7d16dbf5d0a98",
+  "verified_validation_runs": {
+    "previously_skipped": {
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2.552
+    },
+    "final_suite": {
+      "tests": 466,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 83.402
+    },
+    "main_branch_suite": {
+      "tests": 466,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 83.598
+    },
+    "release_archive_suite": {
+      "tests": 466,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 79.123
+    }
+  },
+  "release_links_pin_current_validation_commit": true,
+  "validation_docs_and_release_notes_consistent": true,
+  "full_suite_rerun_for_this_consistency_check": false,
+  "live_hardware_qualification_performed": false,
+  "findings": [],
+  "ready_for_private_source_release": true
+}

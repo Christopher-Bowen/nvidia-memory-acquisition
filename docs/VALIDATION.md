@@ -12,6 +12,22 @@ See the [review report](reviews/2026-12-24-acquisition-review.md) for findings,
 fixes, source commits and scope. The machine-readable receipt is
 `provenance/review-validation-20261224.json`.
 
+## Final release consistency check
+
+The [final consistency report](../provenance/final-consistency-v0.1.0-20261226.json)
+records the 2026-12-26 check of private `main` at
+`4583b788333f3488c1586dee77939c3578230cf9` and `v0.1.0` at
+`aafce7e6fee688bc203a728fa0a5ca9d29e428a9`. No inconsistencies were found among
+the repository, release notes, freshly downloaded source archive, checksum
+manifests and validation records. All 88 tracked source files matched the tag,
+and both checksum manifests and all 59 imported-file hashes verified.
+
+The check verified the saved test reports, including the archive run's 466
+passes with zero failures, errors or skips; it did not rerun the full suite or
+perform live hardware qualification. The report is preserved unchanged as a
+point-in-time record: its commit IDs and file counts describe the audited state
+before this report was added to the repository.
+
 ## Published v0.1.0 archive verification
 
 The published `nvidia_memory_acquisition-0.1.0.tar.gz` was downloaded again from
