@@ -4,15 +4,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nvidia-memory-acquisition"
-version = "0.1.0"
-description = "Private NVIDIA GPU memory acquisition tooling"
+version = "0.1.1"
+description = "NVIDIA GPU memory acquisition tooling for Linux x86-64"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{name = "Christopher J. Bowen"}]
-classifiers = ["Private :: Do Not Upload"]
+license = "LicenseRef-Volatility-Software-License-1.0 AND GPL-2.0-only AND MIT"
+license-files = ["LICENSE.md", "NOTICE", "LICENSES/*.txt"]
 dependencies = [
-    "volatility-nvidia @ git+https://github.com/Christopher-Bowen/volatility-nvidia.git@850248db8b0c87c7f71ed96471a7d16dbf5d0a98",
+    "volatility-nvidia @ git+https://github.com/Christopher-Bowen/volatility-nvidia.git@155a36a4050373ec3b89fd34d6229d067607428a",
 ]
+
+[project.urls]
+Source = "https://github.com/Christopher-Bowen/nvidia-memory-acquisition"
+Issues = "https://github.com/Christopher-Bowen/nvidia-memory-acquisition/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "build>=1", "wheel"]

@@ -1,0 +1,72 @@
+# Public-release preparation — v0.1.1
+
+The acquisition repository remains private during preparation. No visibility
+change is part of this validation record.
+
+## Candidate and licensing
+
+The candidate begins at private main commit
+`09c9b79533ac9091ee86428256023abb8bec8918`. It retains the NVIDIA-only scope and
+the acquisition implementation. Original Python tooling, tests and documentation
+use VSL 1.0 with the owner's approval; existing GPL-2.0 and NVIDIA terms remain.
+The version is 0.1.1 so the historical v0.1.0 archive and checksums stay intact.
+
+## Framework dependency
+
+The candidate requires `Christopher-Bowen/volatility-nvidia` at
+`155a36a4050373ec3b89fd34d6229d067607428a`. The previous dependency commit
+`850248db8b0c87c7f71ed96471a7d16dbf5d0a98` is no longer available under that
+repository name. Historical receipts describe the dependency that was actually
+tested at the time and are preserved.
+
+The framework repository is currently private. Before the acquisition release
+can be installed by the public, the framework owner must publish that dependency
+or supply an accessible replacement and repeat compatibility validation. An
+authenticated installation is not evidence of anonymous dependency access.
+
+## Validation
+
+The checkout passed **466 tests, zero failures, zero errors and zero skips in
+87.69 seconds** with the replacement framework installed in a new Python 3.12.3
+virtual environment. Dependency consistency and all 59 imported-file hashes
+passed. The five pinned NVIDIA source trees and both historical kernel-header
+trees supplied the offline build inputs. No acquisition implementation changed.
+
+The [preparation receipt](../provenance/public-release-validation-20261228.json)
+records exact timing, report hashes, environment, license choice and history
+audit scope. The audit covered six reachable commits and 110 unique blobs,
+including decompressed fixture data. It found no matches for the checked
+credential patterns, captures, compiled binaries or nonregular Git entries.
+This is a scoped check, not a guarantee that every possible secret is absent.
+Original fixture build-host labels, timestamps, source repository names and
+Git author identity remain in the historical provenance.
+
+The final source archive is built from a committed candidate. Its SHA-256 and
+SHA-512 manifests and a separate archive-validation receipt accompany the
+candidate assets. That receipt identifies the exact archive tested in a fresh
+environment; a checkout result alone does not establish archive validation.
+Existing v0.1.0 receipts are historical evidence only.
+
+## Publication sequence
+
+1. Review the candidate changes, licenses, history/content audit and validation
+   receipt while the acquisition repository is private.
+2. Make the separately prepared framework dependency publicly accessible and
+   verify the exact pin can be fetched without GitHub credentials.
+3. Install this candidate source archive in a fresh environment without GitHub
+   credentials and rerun the suite with the documented NVIDIA sources and kernel
+   headers. Confirm zero skips as well as zero failures and errors.
+4. After the dependency-access gate passes, make the acquisition repository
+   public and publish the separately tagged v0.1.1 source archive and checksums.
+5. Verify anonymous repository access, release downloads and both checksum
+   manifests. Preserve the tested archive bytes; do not regenerate or replace
+   an existing published archive under the same tag.
+
+Mark v0.1.0 as a historical private-development release in its release notes:
+its original framework pin is no longer available under the current repository
+name. Direct new users to v0.1.1; do not silently replace v0.1.0 assets or move
+its tag.
+
+The source release makes no new live-hardware qualification claim. No module
+load, GPU-memory read, INFO operation, CUDA workload or acquisition is required
+for these offline checks.

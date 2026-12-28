@@ -1,6 +1,6 @@
 # NVIDIA memory acquisition
 
-Private, NVIDIA-only acquisition tooling for Linux x86-64. This repository
+NVIDIA-only acquisition tooling for Linux x86-64. This repository
 contains the `nvf-rmread` kernel reader and userspace client, profile-to-layout
 generator, capture coordinator, CUDA canary, copy checks, and offline tests.
 
@@ -14,7 +14,7 @@ binaries, or historical captures are included here. AMD acquisition is out of sc
 
 Use a source checkout on Linux with Python 3.10+, Git, a C compiler and Make.
 The dependency is pinned to framework commit
-`850248db8b0c87c7f71ed96471a7d16dbf5d0a98`; GitHub access to that repository is
+`155a36a4050373ec3b89fd34d6229d067607428a`; GitHub access to that repository is
 currently required. From this repository's root:
 
 ```sh
@@ -76,6 +76,11 @@ children named `ogkm-<driver-version>`. Optional build tests skip with a reason
 when matching driver sources or the historical test-kernel headers are absent.
 The default suite never loads a module or reads GPU memory.
 
-Keep this repository private. Existing file-specific licenses, including the
-reader's GPL-2.0 notices, remain applicable; see [LICENSE.md](LICENSE.md) and
-[NOTICE](NOTICE).
+Original Python tooling, tests and documentation are licensed under the
+Volatility Software License 1.0. The reader retains its GPL-2.0 terms, and
+NVIDIA-derived fixtures retain their existing terms. See [LICENSE.md](LICENSE.md)
+and [NOTICE](NOTICE).
+
+See [validation](docs/VALIDATION.md) for measured results and
+[public-release preparation](docs/PUBLIC_RELEASE.md) for the publication status
+and dependency-access gate.

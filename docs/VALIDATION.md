@@ -1,5 +1,18 @@
 # Acquisition validation
 
+## v0.1.1 public-release candidate
+
+The candidate checkout passed **466 tests with zero failures, errors or skips
+in 87.69 seconds** against framework commit
+`155a36a4050373ec3b89fd34d6229d067607428a` in a fresh Python environment.
+See the [public-release preparation record](PUBLIC_RELEASE.md) and its
+[machine-readable receipt](../provenance/public-release-validation-20261228.json)
+for scope, dependency access and the remaining publication gates. Final archive
+validation is recorded separately with the candidate assets. Both repositories
+remain private during preparation; anonymous installation is not yet verified.
+
+## Historical v0.1.0 validation
+
 **466 tests passed, zero failures, zero errors and zero skipped, in 79.13 seconds**
 from the published `v0.1.0` source archive in a fresh Python virtual environment.
 The tested archive was built from release commit
