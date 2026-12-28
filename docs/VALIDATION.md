@@ -36,6 +36,24 @@ The report is preserved byte-for-byte as a point-in-time record of the state
 before this documentation commit. It verified published artifacts and recorded
 466-pass test results; it did not rerun the test suites.
 
+### Anonymous report-access verification — 2026-12-28
+
+After the report was committed, an anonymous check at `main` commit
+`d54e427431ffb795d948320da4d9e9c5e81fa887` confirmed HTTP 200 access to this
+validation document and the final public verification report, both as raw files
+and as rendered GitHub pages. The relative report link resolved correctly, and
+the downloaded report matched the committed bytes with SHA-256
+`9c11de15a36782d737ded28deabc476543da15e78de0dc635d8bcb8561212206`.
+
+Only `main` remained locally and on GitHub, with a clean working tree. Both
+`v0.1.0` and `v0.1.1` tags still resolved to the source commits listed below,
+and both releases remained published with all seven recorded asset hashes
+unchanged. `v0.1.1` remained the latest release.
+
+This records the state before the present documentation update. The follow-up
+checked anonymous document access, link resolution, branches, tags and release
+metadata; it did not redownload release assets or rerun the test suites.
+
 ## Merged-branch cleanup — 2026-12-28
 
 The following fully merged work branches were deleted locally and on GitHub:
