@@ -23,6 +23,12 @@ Validation evidence and the publication status are recorded in
 [PUBLIC_RELEASE.md](PUBLIC_RELEASE.md) and [VALIDATION.md](VALIDATION.md).
 Historical v0.1.0 results remain unchanged and are not results for this candidate.
 
+The candidate archive from `47b421740002e65b5c34a127018b91eb5a090542` passed
+**466 tests, zero failures, zero errors and zero skips in 83.59 seconds** after
+installation with GitHub credentials disabled. The framework dependency is now
+public. The source archive, both checksum manifests and `archive-validation.json`
+are staged together; no acquisition-repository visibility change has occurred.
+
 This is a research source release. Offline tests and kernel builds do not
 qualify a GPU/driver/kernel combination for live capture. Use only on systems
 you are authorized to examine, with matching source-derived profiles and the

@@ -23,7 +23,7 @@ The framework became public during preparation on 2026-12-28. Its exact pinned
 commit was verified reachable with GitHub tokens and credential helpers
 disabled. The initial preparation receipt retains its earlier private status
 as a historical observation. A fresh archive installation with credentials
-disabled is still a separate gate, recorded in the archive-validation receipt.
+disabled also passed, as recorded in the archive-validation receipt.
 
 ## Validation
 
@@ -48,6 +48,24 @@ candidate assets. That receipt identifies the exact archive tested in a fresh
 environment; a checkout result alone does not establish archive validation.
 Existing v0.1.0 receipts are historical evidence only.
 
+The final archive from `47b421740002e65b5c34a127018b91eb5a090542` passed **466
+tests with zero failures, errors or skips in 83.59 seconds**. Installation used
+public PyPI with pip caches/configuration, GitHub tokens and Git system/global
+credential configuration disabled. The framework was fetched at the exact pin.
+All 101 archive files remained unchanged, no modules came from previous
+workspaces, and the five driver source trees remained clean. Host compilers and
+kernel headers were reused; this was not a newly provisioned operating system.
+
+The [final archive receipt](../provenance/public-release-archive-validation-20261228.json)
+also records the 93-file comparison with the source commit, five packaged license
+files, installed-wheel CLI checks and the final scoped history audit. The same
+receipt is supplied as `archive-validation.json` alongside the candidate assets.
+The archive SHA-256 is
+`e4e20fd1f436be50b9146875b86af477349ef563e439d9e107d508f03f6c5b30`.
+This final receipt was committed after the tested source commit; it does not
+change or regenerate the archive. Publication review and acquisition visibility
+remain pending.
+
 ## Publication sequence
 
 1. Review the candidate changes, licenses, history/content audit and validation
@@ -57,7 +75,8 @@ Existing v0.1.0 receipts are historical evidence only.
    passed on 2026-12-28.
 3. Install this candidate source archive in a fresh environment without GitHub
    credentials and rerun the suite with the documented NVIDIA sources and kernel
-   headers. Confirm zero skips as well as zero failures and errors.
+   headers. Confirm zero skips as well as zero failures and errors. This gate
+   passed for the archive identified above on 2026-12-28.
 4. After the dependency-access gate passes, make the acquisition repository
    public and publish the separately tagged v0.1.1 source archive and checksums.
 5. Verify anonymous repository access, release downloads and both checksum
