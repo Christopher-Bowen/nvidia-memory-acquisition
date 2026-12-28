@@ -11,6 +11,8 @@ This release prepares the existing acquisition toolkit for public distribution:
   release. The former pin is no longer available in that repository.
 - Package metadata and documentation describe the source distribution and its
   separate dependencies.
+- Copy-checker documentation now describes its existing success, failed-check
+  and usage exit statuses correctly; runtime behavior is unchanged.
 
 The source archive includes the kernel reader source, userspace client,
 profile preparation and layout helpers, capture coordinator, canary, synthetic

@@ -15,7 +15,8 @@ the copy's size against the original's, its allocated bytes and its first hole, 
 
 and a last line `N files: all dense` or `N files: K not dense`. Any line but "dense": stop. Sizes are compared with the
 original (`stat`), never read from the copy alone: a truncated copy has no hole and read "dense" under the old check.
-Exit codes are not the verdict; the lines are.
+Exit status is 0 when every checked file is dense and has the expected size, 1 when any file fails a check,
+and 2 for incorrect command-line arguments. The per-file lines explain each verdict.
 """
 from __future__ import annotations
 
