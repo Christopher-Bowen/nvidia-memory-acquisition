@@ -19,6 +19,23 @@ checksum manifests against the validated archive bytes.
 This documentation and receipt were added after the tested archive commit and
 do not change the candidate's source archive bytes.
 
+## Final public verification — 2026-12-28
+
+The [final public verification report](../provenance/final-public-verification-20261228.json)
+records the check of public `main` at
+`e76fd14dd3948d8852d6032146f20618b2ecf86c`. Only `main` remained locally and on
+GitHub, and both release tags and published releases were intact, with v0.1.1
+still the latest release.
+
+All seven assets were downloaded anonymously. Both releases' SHA-256 and
+SHA-512 manifests passed, and their archives matched all 88 and 93 tracked
+source files respectively. Release notes, validation documents and receipts
+agreed with those artifacts; no inconsistencies were found.
+
+The report is preserved byte-for-byte as a point-in-time record of the state
+before this documentation commit. It verified published artifacts and recorded
+466-pass test results; it did not rerun the test suites.
+
 ## Merged-branch cleanup — 2026-12-28
 
 The following fully merged work branches were deleted locally and on GitHub:

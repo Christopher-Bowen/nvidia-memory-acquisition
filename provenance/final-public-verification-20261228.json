@@ -1,0 +1,214 @@
+{
+  "schema": "nvidia-acquisition-public-final-consistency/1",
+  "checked_at_utc": "2026-12-28T22:05:42.680104+00:00",
+  "repository": "Christopher-Bowen/nvidia-memory-acquisition",
+  "visibility": "public",
+  "local_and_remote_branches": [
+    "main"
+  ],
+  "main_commit": "e76fd14dd3948d8852d6032146f20618b2ecf86c",
+  "working_tree_clean": true,
+  "latest_release": "v0.1.1",
+  "anonymous_http_and_git_access_verified": true,
+  "assets_downloaded_anonymously": 7,
+  "current_documentation_matches_main": true,
+  "releases": {
+    "v0.1.0": {
+      "release_id": 496668981,
+      "source_commit": "aafce7e6fee688bc203a728fa0a5ca9d29e428a9",
+      "published": true,
+      "asset_count": 3,
+      "asset_sha256": {
+        "nvidia_memory_acquisition-0.1.0.tar.gz": "30423401a37490ace452d84f559e24a910b174ba7f9407a3c24ed667d981b969",
+        "SHA256SUMS": "4d3f7337692a15502dc66d6159f7216c59e6bf374d5651b76ef780655ea79df8",
+        "SHA512SUMS": "e12ab80bb4b8ad4f66a3252940377a369457f1c9b276714f9f739ab45418b4ae"
+      },
+      "both_checksum_manifests_verified": true,
+      "tracked_source_files_match_tag": 88,
+      "archive_files": 96,
+      "validation_tests": 466,
+      "validation_skipped": 0,
+      "validation_seconds": 79.123,
+      "release_notes_and_docs_consistent": true
+    },
+    "v0.1.1": {
+      "release_id": 501515940,
+      "source_commit": "47b421740002e65b5c34a127018b91eb5a090542",
+      "published": true,
+      "asset_count": 4,
+      "asset_sha256": {
+        "archive-validation.json": "5b30cec1eae6f696d26992ae10e3b2bf85b476f41149d20538ffa451ee6db1e9",
+        "nvidia_memory_acquisition-0.1.1.tar.gz": "e4e20fd1f436be50b9146875b86af477349ef563e439d9e107d508f03f6c5b30",
+        "SHA256SUMS": "be299a85dba354a163d73473b6e2b8a258850491ed1fe3585648c2bca90e3756",
+        "SHA512SUMS": "cf978b8356581c5e59b6d4c9b804f651ee4abfed2b48f079a4f43bdc25ce64c8"
+      },
+      "both_checksum_manifests_verified": true,
+      "tracked_source_files_match_tag": 93,
+      "archive_files": 101,
+      "validation_tests": 466,
+      "validation_skipped": 0,
+      "validation_seconds": 83.585,
+      "release_notes_and_docs_consistent": true
+    }
+  },
+  "http_checks": [
+    {
+      "url": "https://api.github.com/repos/Christopher-Bowen/nvidia-memory-acquisition",
+      "status": 200,
+      "bytes": 6411
+    },
+    {
+      "url": "https://api.github.com/repos/Christopher-Bowen/nvidia-memory-acquisition/branches?per_page=100&page=1",
+      "status": 200,
+      "bytes": 225
+    },
+    {
+      "url": "https://api.github.com/repos/Christopher-Bowen/nvidia-memory-acquisition/releases/latest",
+      "status": 200,
+      "bytes": 11566
+    },
+    {
+      "url": "https://github.com/Christopher-Bowen/nvidia-memory-acquisition",
+      "status": 200,
+      "bytes": 239352
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Christopher-Bowen/nvidia-memory-acquisition/e76fd14dd3948d8852d6032146f20618b2ecf86c/docs/VALIDATION.md",
+      "status": 200,
+      "bytes": 11331
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Christopher-Bowen/nvidia-memory-acquisition/e76fd14dd3948d8852d6032146f20618b2ecf86c/docs/PUBLIC_RELEASE.md",
+      "status": 200,
+      "bytes": 6033
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Christopher-Bowen/nvidia-memory-acquisition/e76fd14dd3948d8852d6032146f20618b2ecf86c/docs/RELEASE_NOTES_v0.1.1.md",
+      "status": 200,
+      "bytes": 2803
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Christopher-Bowen/nvidia-memory-acquisition/e76fd14dd3948d8852d6032146f20618b2ecf86c/provenance/review-validation-20261224.json",
+      "status": 200,
+      "bytes": 3311
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Christopher-Bowen/nvidia-memory-acquisition/e76fd14dd3948d8852d6032146f20618b2ecf86c/provenance/final-consistency-v0.1.0-20261226.json",
+      "status": 200,
+      "bytes": 2364
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Christopher-Bowen/nvidia-memory-acquisition/e76fd14dd3948d8852d6032146f20618b2ecf86c/provenance/public-release-archive-validation-20261228.json",
+      "status": 200,
+      "bytes": 3915
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Christopher-Bowen/nvidia-memory-acquisition/e76fd14dd3948d8852d6032146f20618b2ecf86c/provenance/publication-verification-v0.1.1-20261228.json",
+      "status": 200,
+      "bytes": 4219
+    },
+    {
+      "url": "https://api.github.com/repos/Christopher-Bowen/nvidia-memory-acquisition/git/ref/tags/v0.1.0",
+      "status": 200,
+      "bytes": 381
+    },
+    {
+      "url": "https://api.github.com/repos/Christopher-Bowen/nvidia-memory-acquisition/git/tags/100ebd22254a5bbe75a3e80a44e6a1b7faea39a7",
+      "status": 200,
+      "bytes": 735
+    },
+    {
+      "url": "https://api.github.com/repos/Christopher-Bowen/nvidia-memory-acquisition/releases/tags/v0.1.0",
+      "status": 200,
+      "bytes": 10499
+    },
+    {
+      "url": "https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/tag/v0.1.0",
+      "status": 200,
+      "bytes": 150848
+    },
+    {
+      "url": "https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/download/v0.1.0/nvidia_memory_acquisition-0.1.0.tar.gz",
+      "status": 200,
+      "bytes": 6248813
+    },
+    {
+      "url": "https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/download/v0.1.0/SHA256SUMS",
+      "status": 200,
+      "bytes": 105
+    },
+    {
+      "url": "https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/download/v0.1.0/SHA512SUMS",
+      "status": 200,
+      "bytes": 169
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Christopher-Bowen/nvidia-memory-acquisition/47b421740002e65b5c34a127018b91eb5a090542/README.md",
+      "status": 200,
+      "bytes": 4237
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Christopher-Bowen/nvidia-memory-acquisition/4583b788333f3488c1586dee77939c3578230cf9/docs/VALIDATION.md",
+      "status": 200,
+      "bytes": 7732
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Christopher-Bowen/nvidia-memory-acquisition/4583b788333f3488c1586dee77939c3578230cf9/provenance/review-validation-20261224.json",
+      "status": 200,
+      "bytes": 3311
+    },
+    {
+      "url": "https://api.github.com/repos/Christopher-Bowen/nvidia-memory-acquisition/git/ref/tags/v0.1.1",
+      "status": 200,
+      "bytes": 387
+    },
+    {
+      "url": "https://api.github.com/repos/Christopher-Bowen/nvidia-memory-acquisition/releases/tags/v0.1.1",
+      "status": 200,
+      "bytes": 11566
+    },
+    {
+      "url": "https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/tag/v0.1.1",
+      "status": 200,
+      "bytes": 150441
+    },
+    {
+      "url": "https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/download/v0.1.1/archive-validation.json",
+      "status": 200,
+      "bytes": 3915
+    },
+    {
+      "url": "https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/download/v0.1.1/nvidia_memory_acquisition-0.1.1.tar.gz",
+      "status": 200,
+      "bytes": 6255209
+    },
+    {
+      "url": "https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/download/v0.1.1/SHA256SUMS",
+      "status": 200,
+      "bytes": 105
+    },
+    {
+      "url": "https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/download/v0.1.1/SHA512SUMS",
+      "status": 200,
+      "bytes": 169
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Christopher-Bowen/nvidia-memory-acquisition/6e9579e8fc5a10e4fbd4ab200b2f5f250d7a9c8d/docs/PUBLIC_RELEASE.md",
+      "status": 200,
+      "bytes": 5236
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Christopher-Bowen/nvidia-memory-acquisition/6e9579e8fc5a10e4fbd4ab200b2f5f250d7a9c8d/docs/VALIDATION.md",
+      "status": 200,
+      "bytes": 9636
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Christopher-Bowen/nvidia-memory-acquisition/07d0b4f7dac5c103e20665acb29211d144409390/provenance/publication-verification-v0.1.1-20261228.json",
+      "status": 200,
+      "bytes": 4219
+    }
+  ],
+  "findings": [],
+  "full_suite_rerun": false,
+  "scope": "Live publication and artifact consistency check; recorded 466-pass test results checked for agreement, not rerun."
+}
