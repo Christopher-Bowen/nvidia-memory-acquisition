@@ -1,8 +1,8 @@
 # Acquisition validation
 
-## v0.1.1 public-release candidate
+## v0.1.1 public release
 
-The final candidate source archive passed **466 tests with zero failures,
+The published source archive passed **466 tests with zero failures,
 errors or skips in 83.59 seconds** after installation in a fresh Python
 environment with GitHub credentials disabled. The archive was built from
 `47b421740002e65b5c34a127018b91eb5a090542` and uses public framework commit
@@ -12,7 +12,10 @@ See the [public-release preparation record](PUBLIC_RELEASE.md) and its
 for hashes, scope and anonymous dependency-access evidence. The earlier checkout
 run passed 466 tests without skips in 87.69 seconds and is preserved in the
 [preparation receipt](../provenance/public-release-validation-20261228.json).
-The acquisition repository remains private; the release is staged as a draft.
+The acquisition repository and v0.1.1 release became public on 2026-12-28.
+[Anonymous publication verification](../provenance/publication-verification-v0.1.1-20261228.json)
+confirmed repository access, Git cloning, all four asset downloads and both
+checksum manifests against the validated archive bytes.
 This documentation and receipt were added after the tested archive commit and
 do not change the candidate's source archive bytes.
 

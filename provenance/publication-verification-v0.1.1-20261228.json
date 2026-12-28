@@ -1,0 +1,128 @@
+{
+  "schema": "nvidia-acquisition-publication-verification/1",
+  "verified_at_utc": "2026-12-28T21:49:32.902517+00:00",
+  "repository": "Christopher-Bowen/nvidia-memory-acquisition",
+  "visibility": "public",
+  "pull_request": 2,
+  "merge_commit": "ccdb4b60f799d17fcfeefe8213fa092aebaffaa2",
+  "tag": "v0.1.1",
+  "tag_commit": "47b421740002e65b5c34a127018b91eb5a090542",
+  "release_id": 501515940,
+  "release_url": "https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/tag/v0.1.1",
+  "published_at": "2026-12-28T21:48:40Z",
+  "latest_release": true,
+  "anonymous_http_requests": true,
+  "anonymous_git_clone": true,
+  "github_tokens_removed": true,
+  "git_system_and_global_configuration_disabled": true,
+  "all_assets_match_prepublication_digests": true,
+  "checksum_manifests_verified": [
+    "SHA256SUMS",
+    "SHA512SUMS"
+  ],
+  "assets": [
+    {
+      "name": "archive-validation.json",
+      "bytes": 3915,
+      "sha256": "5b30cec1eae6f696d26992ae10e3b2bf85b476f41149d20538ffa451ee6db1e9"
+    },
+    {
+      "name": "nvidia_memory_acquisition-0.1.1.tar.gz",
+      "bytes": 6255209,
+      "sha256": "e4e20fd1f436be50b9146875b86af477349ef563e439d9e107d508f03f6c5b30"
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 105,
+      "sha256": "be299a85dba354a163d73473b6e2b8a258850491ed1fe3585648c2bca90e3756"
+    },
+    {
+      "name": "SHA512SUMS",
+      "bytes": 169,
+      "sha256": "cf978b8356581c5e59b6d4c9b804f651ee4abfed2b48f079a4f43bdc25ce64c8"
+    }
+  ],
+  "http_checks": [
+    {
+      "url": "https://api.github.com/repos/Christopher-Bowen/nvidia-memory-acquisition",
+      "status": 200,
+      "final_host": "api.github.com",
+      "bytes": 6419
+    },
+    {
+      "url": "https://api.github.com/repos/Christopher-Bowen/nvidia-memory-acquisition/git/ref/heads/main",
+      "status": 200,
+      "final_host": "api.github.com",
+      "bytes": 384
+    },
+    {
+      "url": "https://api.github.com/repos/Christopher-Bowen/nvidia-memory-acquisition/pulls/2",
+      "status": 200,
+      "final_host": "api.github.com",
+      "bytes": 21839
+    },
+    {
+      "url": "https://api.github.com/repos/Christopher-Bowen/nvidia-memory-acquisition/releases/tags/v0.1.1",
+      "status": 200,
+      "final_host": "api.github.com",
+      "bytes": 11163
+    },
+    {
+      "url": "https://api.github.com/repos/Christopher-Bowen/nvidia-memory-acquisition/releases/latest",
+      "status": 200,
+      "final_host": "api.github.com",
+      "bytes": 11163
+    },
+    {
+      "url": "https://api.github.com/repos/Christopher-Bowen/nvidia-memory-acquisition/git/ref/tags/v0.1.1",
+      "status": 200,
+      "final_host": "api.github.com",
+      "bytes": 387
+    },
+    {
+      "url": "https://github.com/Christopher-Bowen/nvidia-memory-acquisition",
+      "status": 200,
+      "final_host": "github.com",
+      "bytes": 239472
+    },
+    {
+      "url": "https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/tag/v0.1.1",
+      "status": 200,
+      "final_host": "github.com",
+      "bytes": 150033
+    },
+    {
+      "url": "https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/download/v0.1.1/archive-validation.json",
+      "status": 200,
+      "final_host": "release-assets.githubusercontent.com",
+      "bytes": 3915
+    },
+    {
+      "url": "https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/download/v0.1.1/nvidia_memory_acquisition-0.1.1.tar.gz",
+      "status": 200,
+      "final_host": "release-assets.githubusercontent.com",
+      "bytes": 6255209
+    },
+    {
+      "url": "https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/download/v0.1.1/SHA256SUMS",
+      "status": 200,
+      "final_host": "release-assets.githubusercontent.com",
+      "bytes": 105
+    },
+    {
+      "url": "https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/download/v0.1.1/SHA512SUMS",
+      "status": 200,
+      "final_host": "release-assets.githubusercontent.com",
+      "bytes": 169
+    }
+  ],
+  "validated_archive_test_result": {
+    "tests": 466,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 83.585
+  },
+  "full_suite_rerun_for_publication": false,
+  "live_hardware_operations": false
+}

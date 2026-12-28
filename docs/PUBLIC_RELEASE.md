@@ -1,7 +1,20 @@
-# Public-release preparation — v0.1.1
+# Public release — v0.1.1
 
-The acquisition repository remains private during preparation. No visibility
-change is part of this validation record.
+## Publication verified
+
+Published on 2026-12-28 after [PR #2](https://github.com/Christopher-Bowen/nvidia-memory-acquisition/pull/2)
+merged as `ccdb4b60f799d17fcfeefe8213fa092aebaffaa2`. The repository is public and
+[v0.1.1](https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/tag/v0.1.1)
+is the latest published release. Its tag points to the tested source commit
+`47b421740002e65b5c34a127018b91eb5a090542`.
+
+Anonymous HTTP access, a Git clone with credentials disabled, all four asset
+downloads, and both SHA-256/SHA-512 manifests passed. Downloaded assets matched
+the exact prepublication digests. The [publication receipt](../provenance/publication-verification-v0.1.1-20261228.json)
+records these checks. The full suite was not rerun for publication because the
+verified archive bytes are unchanged.
+
+The sections below preserve the preparation and validation history.
 
 ## Candidate and licensing
 
@@ -63,10 +76,10 @@ receipt is supplied as `archive-validation.json` alongside the candidate assets.
 The archive SHA-256 is
 `e4e20fd1f436be50b9146875b86af477349ef563e439d9e107d508f03f6c5b30`.
 This final receipt was committed after the tested source commit; it does not
-change or regenerate the archive. Publication review and acquisition visibility
-remain pending.
+change or regenerate the archive. Publication and anonymous-access verification
+were subsequently completed as recorded above.
 
-## Publication sequence
+## Publication sequence (completed)
 
 1. Review the candidate changes, licenses, history/content audit and validation
    receipt while the acquisition repository is private.
@@ -83,10 +96,9 @@ remain pending.
    manifests. Preserve the tested archive bytes; do not regenerate or replace
    an existing published archive under the same tag.
 
-Mark v0.1.0 as a historical private-development release in its release notes:
+The v0.1.0 release notes identify it as a historical private-development release:
 its original framework pin is no longer available under the current repository
-name. Direct new users to v0.1.1; do not silently replace v0.1.0 assets or move
-its tag.
+name. New users are directed to v0.1.1. Its assets and tag were preserved.
 
 The source release makes no new live-hardware qualification claim. No module
 load, GPU-memory read, INFO operation, CUDA workload or acquisition is required
