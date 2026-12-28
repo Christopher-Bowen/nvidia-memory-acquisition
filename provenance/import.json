@@ -122,8 +122,9 @@
       "source": "tools/capture/copy_check.py",
       "path": "tools/capture/copy_check.py",
       "source_sha256": "c7d3ad5cd218d9c8c82894f221e8eff2603501d61fdc150ad276d5ec8f98ecfe",
-      "sha256": "c7d3ad5cd218d9c8c82894f221e8eff2603501d61fdc150ad276d5ec8f98ecfe",
-      "adapted": false
+      "sha256": "134cb3087046c8389854dd933f5ba2d8fe200a283309ddea897454aa924f5700",
+      "adapted": true,
+      "adaptation": "Corrected documentation of existing 0/1/2 exit statuses; runtime behavior unchanged."
     },
     {
       "source": "tools/canary/canary.py",
@@ -427,6 +428,7 @@
     "Extracted only canary manifest validation and acquisition constant parsing from larger research modules.",
     "Retained synthetic test builders and eight explicit profile fixtures under tests; adjusted fixture paths and imports.",
     "Added profile bridge, focused integration tests, packaging, standalone documentation, licenses and import verification.",
-    "Post-import correctness and provenance repairs are documented in docs/reviews/2026-12-24-acquisition-review.md; original source hashes are retained."
+    "Post-import correctness and provenance repairs are documented in docs/reviews/2026-12-24-acquisition-review.md; original source hashes are retained.",
+    "Public-release preparation corrects the copy checker documentation to describe its existing exit statuses; the original source hash is preserved."
   ]
 }

@@ -1,5 +1,23 @@
 # Acquisition validation
 
+## v0.1.1 public-release candidate
+
+The final candidate source archive passed **466 tests with zero failures,
+errors or skips in 83.59 seconds** after installation in a fresh Python
+environment with GitHub credentials disabled. The archive was built from
+`47b421740002e65b5c34a127018b91eb5a090542` and uses public framework commit
+`155a36a4050373ec3b89fd34d6229d067607428a`.
+See the [public-release preparation record](PUBLIC_RELEASE.md) and its
+[final archive receipt](../provenance/public-release-archive-validation-20261228.json)
+for hashes, scope and anonymous dependency-access evidence. The earlier checkout
+run passed 466 tests without skips in 87.69 seconds and is preserved in the
+[preparation receipt](../provenance/public-release-validation-20261228.json).
+The acquisition repository remains private; the release is staged as a draft.
+This documentation and receipt were added after the tested archive commit and
+do not change the candidate's source archive bytes.
+
+## Historical v0.1.0 validation
+
 **466 tests passed, zero failures, zero errors and zero skipped, in 79.13 seconds**
 from the published `v0.1.0` source archive in a fresh Python virtual environment.
 The tested archive was built from release commit

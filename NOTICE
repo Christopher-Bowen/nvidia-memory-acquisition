@@ -1,4 +1,9 @@
-NVIDIA memory acquisition — private development snapshot
+NVIDIA memory acquisition — source distribution
+
+Copyright (c) 2026 Christopher J. Bowen
+Original Python tooling, tests and documentation are licensed under the
+Volatility Software License 1.0; see LICENSE.md and LICENSES/VSL-1.0.txt.
+Third-party notices and the reader's existing GPL-2.0 terms are preserved.
 
 Original acquisition tooling is extracted from Christopher-Bowen/volatility-nvidia-preparation.
 provenance/import.json records the exact source commit and per-file hashes.

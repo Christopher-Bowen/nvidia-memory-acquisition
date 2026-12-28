@@ -1,0 +1,68 @@
+{
+  "schema": "nvidia-acquisition-public-release-validation/1",
+  "date": "2026-12-28",
+  "version": "0.1.1",
+  "base_commit": "09c9b79533ac9091ee86428256023abb8bec8918",
+  "framework_commit": "155a36a4050373ec3b89fd34d6229d067607428a",
+  "acquisition_implementation_changed": false,
+  "checkout_suite": {
+    "exit_code": 0,
+    "tests": 466,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 87.687,
+    "junit_sha256": "5a1b2d8a58aa7ca4dfe0254c57b3f06f4eb4b2a93be614537265d5c21b103b17",
+    "log_sha256": "6d778f596484ea477d2607a9b21dd1a0206e6e39ef61f0feeabec60f001fc0aa"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "pytest": "9.2.0",
+    "numpy": "2.6.0",
+    "volatility3": "2.28.2",
+    "system_site_packages": false
+  },
+  "imported_file_hashes_verified": 59,
+  "history_and_candidate_audit": {
+    "scope": "All locally reachable commits (matching both remote branches and v0.1.0), plus candidate files",
+    "baseline_main": "09c9b79533ac9091ee86428256023abb8bec8918",
+    "commits_scanned": 6,
+    "unique_history_blobs_scanned": 110,
+    "candidate_files_scanned": 92,
+    "credential_patterns_checked": [
+      "private_key",
+      "github_token",
+      "aws_access_key",
+      "credential_url"
+    ],
+    "compressed_fixture_contents_scanned": true,
+    "nonregular_entries": [],
+    "findings": [],
+    "build_host_labels_present_in_fixture_provenance": [
+      "tests/fixtures/isf/nvidia-515.105.01.provenance.txt",
+      "tests/fixtures/isf/nvidia-535.309.01.provenance.txt",
+      "tests/fixtures/isf/nvidia-550.163.01.provenance.txt",
+      "tests/fixtures/isf/nvidia-570.133.07.provenance.txt",
+      "tests/fixtures/isf/nvidia-575.64.05.provenance.txt",
+      "tests/fixtures/isf/nvidia-580.178.04.provenance.txt",
+      "tests/fixtures/isf/nvidia-595.71.05.provenance.txt",
+      "tests/fixtures/isf/nvidia-615.78.08.provenance.txt"
+    ],
+    "intentional_metadata": "Git author identity, original build-host labels/times, source repository names and source hashes remain in historical provenance.",
+    "scope_limit": "Pattern and content inventory check; not a guarantee that every possible secret or vulnerability is absent."
+  },
+  "licensing": {
+    "original_python_tests_docs": "Volatility Software License 1.0",
+    "owner_choice_confirmed": true,
+    "existing_reader_gpl2_notices_preserved": true,
+    "existing_nvidia_notices_preserved": true
+  },
+  "live_hardware_operations": false,
+  "publication": {
+    "acquisition_visibility": "private",
+    "framework_visibility": "private",
+    "anonymous_dependency_access": "blocked_pending_framework_publication",
+    "visibility_changed": false
+  },
+  "scope": "Checkout test and preparation receipt. Final archive hashes and clean-install results are recorded separately with the candidate assets."
+}
