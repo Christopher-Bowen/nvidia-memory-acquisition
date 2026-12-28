@@ -8,8 +8,10 @@ in 87.69 seconds** against framework commit
 See the [public-release preparation record](PUBLIC_RELEASE.md) and its
 [machine-readable receipt](../provenance/public-release-validation-20261228.json)
 for scope, dependency access and the remaining publication gates. Final archive
-validation is recorded separately with the candidate assets. Both repositories
-remain private during preparation; anonymous installation is not yet verified.
+validation is recorded separately with the candidate assets. The acquisition
+repository remains private during preparation. The framework became public on
+2026-12-28; its pinned commit is reachable with credentials disabled. The final
+archive receipt records the separate anonymous-installation result.
 
 ## Historical v0.1.0 validation
 

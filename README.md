@@ -14,8 +14,8 @@ binaries, or historical captures are included here. AMD acquisition is out of sc
 
 Use a source checkout on Linux with Python 3.10+, Git, a C compiler and Make.
 The dependency is pinned to framework commit
-`155a36a4050373ec3b89fd34d6229d067607428a`; GitHub access to that repository is
-currently required. From this repository's root:
+`155a36a4050373ec3b89fd34d6229d067607428a` in the public framework repository;
+no private-repository credentials are required. From this repository's root:
 
 ```sh
 python3 -m venv .venv

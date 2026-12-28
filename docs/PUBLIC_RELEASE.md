@@ -19,10 +19,11 @@ The candidate requires `Christopher-Bowen/volatility-nvidia` at
 repository name. Historical receipts describe the dependency that was actually
 tested at the time and are preserved.
 
-The framework repository is currently private. Before the acquisition release
-can be installed by the public, the framework owner must publish that dependency
-or supply an accessible replacement and repeat compatibility validation. An
-authenticated installation is not evidence of anonymous dependency access.
+The framework became public during preparation on 2026-12-28. Its exact pinned
+commit was verified reachable with GitHub tokens and credential helpers
+disabled. The initial preparation receipt retains its earlier private status
+as a historical observation. A fresh archive installation with credentials
+disabled is still a separate gate, recorded in the archive-validation receipt.
 
 ## Validation
 
@@ -51,8 +52,9 @@ Existing v0.1.0 receipts are historical evidence only.
 
 1. Review the candidate changes, licenses, history/content audit and validation
    receipt while the acquisition repository is private.
-2. Make the separately prepared framework dependency publicly accessible and
-   verify the exact pin can be fetched without GitHub credentials.
+2. Verify the separately prepared framework dependency remains public and the
+   exact pin can be fetched without GitHub credentials. The initial access check
+   passed on 2026-12-28.
 3. Install this candidate source archive in a fresh environment without GitHub
    credentials and rerun the suite with the documented NVIDIA sources and kernel
    headers. Confirm zero skips as well as zero failures and errors.
