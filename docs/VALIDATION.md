@@ -19,6 +19,32 @@ checksum manifests against the validated archive bytes.
 This documentation and receipt were added after the tested archive commit and
 do not change the candidate's source archive bytes.
 
+## Merged-branch cleanup — 2026-12-28
+
+The following fully merged work branches were deleted locally and on GitHub:
+
+- `codex/acquisition-review-20261224` — merged by
+  [PR #1](https://github.com/Christopher-Bowen/nvidia-memory-acquisition/pull/1).
+- `codex/public-release-preparation-20261228` — merged by
+  [PR #2](https://github.com/Christopher-Bowen/nvidia-memory-acquisition/pull/2).
+
+Both branch tips were verified as ancestors of `main` before deletion. Cleanup
+left **only `main`** locally and on GitHub, unchanged at
+`07d0b4f7dac5c103e20665acb29211d144409390`, with a clean working tree. This is the
+state checked before committing this documentation update.
+
+| Release tag | Source commit | Published release assets |
+| --- | --- | --- |
+| [v0.1.0](https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/tag/v0.1.0) | `aafce7e6fee688bc203a728fa0a5ca9d29e428a9` | 3 |
+| [v0.1.1](https://github.com/Christopher-Bowen/nvidia-memory-acquisition/releases/tag/v0.1.1) | `47b421740002e65b5c34a127018b91eb5a090542` | 4 |
+
+Both tag references and published releases remained intact. Comparison with
+the pre-cleanup GitHub snapshot confirmed unchanged release IDs, titles, notes,
+publication status and timestamps, and all seven assets' IDs, sizes and SHA-256
+digests. Neither tag was moved, and no release asset was replaced or removed.
+This was a branch/reference and release-metadata check; the test suite and
+asset downloads were not repeated for cleanup.
+
 ## Historical v0.1.0 validation
 
 **466 tests passed, zero failures, zero errors and zero skipped, in 79.13 seconds**
